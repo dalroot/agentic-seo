@@ -13,19 +13,27 @@ from seo_common import issue, print_json_or_text
 
 DEPRECATED_TYPES = {
     "SpecialAnnouncement": "retired as a Google rich result on July 31, 2025",
-    "CourseInfo": "retired in June 2025",
-    "EstimatedSalary": "retired in June 2025",
-    "LearningVideo": "retired in June 2025",
+    "CourseInfo": "Course Info rich results ended in 2025 (valid schema.org type, no Google display)",
+    "Course": "Course Info rich results ended in 2025 (valid schema.org type, no Google display)",
+    "EstimatedSalary": "Estimated Salary rich results ended in 2025 (valid schema.org type, no Google display)",
+    "LearningVideo": "Learning Video rich results ended in 2025 (valid schema.org type, no Google display)",
     "ClaimReview": "fact-check rich results discontinued in 2025",
     "VehicleListing": "vehicle listing structured data discontinued in 2025",
     "PracticeProblem": "rich result discontinued in late 2025",
     "Dataset": "rich result discontinued in late 2025",
+    "FAQPage": "FAQ rich results ended entirely on 7 May 2026 (valid schema.org markup, no Google display)",
 }
 
 RESTRICTED_TYPES = {
-    "FAQPage": "eligible mainly for authoritative government and health sites",
     "HowTo": "no longer broadly shown as a Google rich result",
 }
+
+FAQ_ENDED_NOTE = (
+    "FAQ rich results ended entirely on 7 May 2026 (restricted to well-known "
+    "government/health sites since Aug 2023). FAQPage remains valid schema.org "
+    "markup and harmless, but earns no Google display. Keep Q&A content for "
+    "readers and AI extraction; do not recommend FAQPage for rich results."
+)
 
 RICH_RESULT_REQUIRED = {
     "BreadcrumbList": {"itemListElement"},
@@ -47,6 +55,11 @@ def guard_rich_results(documents: list[Any]) -> dict[str, Any]:
                 row_issues.append(issue("error", f"{type_name} is deprecated/restricted: {DEPRECATED_TYPES[type_name]}", evidence=row["path"]))
             if type_name in RESTRICTED_TYPES:
                 row_issues.append(issue("warning", f"{type_name} has eligibility limits: {RESTRICTED_TYPES[type_name]}", evidence=row["path"]))
+            if type_name == "WebSite":
+                actions = node.get("potentialAction")
+                action_list = actions if isinstance(actions, list) else [actions] if isinstance(actions, dict) else []
+                if any(isinstance(a, dict) and a.get("@type") == "SearchAction" for a in action_list):
+                    row_issues.append(issue("warning", "WebSite SearchAction (sitelinks searchbox) has had no Google display since November 2024; the markup is harmless but earns no rich result", evidence=row["path"]))
             for prop in sorted(RICH_RESULT_REQUIRED.get(type_name, set())):
                 if not node.get(prop):
                     row_issues.append(issue("error", f"{type_name} missing rich-result property '{prop}'", evidence=row["path"]))

@@ -261,10 +261,14 @@ def parse_html(
 
     # Schema (JSON-LD) — enhanced with type validation
     DEPRECATED_SCHEMA = {
-        "HowTo", "SpecialAnnouncement", "CourseInfo", "EstimatedSalary",
-        "LearningVideo", "ClaimReview", "VehicleListing", "PracticeProblems",
+        "HowTo", "SpecialAnnouncement", "CourseInfo", "Course", "EstimatedSalary",
+        "LearningVideo", "ClaimReview", "VehicleListing", "PracticeProblem", "Dataset",
+        # FAQ rich results ended entirely on 7 May 2026 (restricted to well-known
+        # government/health sites since Aug 2023). FAQPage stays valid schema.org
+        # markup but earns no Google display; keep Q&A content for readers/AI.
+        "FAQPage",
     }
-    RESTRICTED_SCHEMA = {"FAQPage"}  # government/healthcare only
+    RESTRICTED_SCHEMA: set[str] = set()
 
     for script in soup.find_all("script", type="application/ld+json"):
         try:
@@ -294,7 +298,7 @@ def parse_html(
                 note = f"{primary_type} was deprecated/removed from rich results. Remove or replace."
             elif primary_type in RESTRICTED_SCHEMA:
                 status = "restricted"
-                note = f"{primary_type} is restricted to government/healthcare authority sites only."
+                note = f"{primary_type} has eligibility limits for Google rich results."
 
             result["schema"].append({
                 "@type": primary_type,

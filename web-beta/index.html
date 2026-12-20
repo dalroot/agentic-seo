@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agentic SEO — بررسی رایگان سئو و آمادگی هوش مصنوعی</title>
+<meta name="description" content="سایتت را رایگان بررسی کن: امتیاز سلامت سئو و GEO با شواهد واقعی، یافته‌های اولویت‌بندی‌شده و برنامهٔ اقدام مشخص. بدون ثبت‌نام.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{ --blue:#1d4ed8; --blue2:#2563eb; --teal:#0f766e; --crit:#dc2626; --warn:#d97706; --pass:#16a34a; --info:#0284c7; }
+  html[data-theme="light"]{ --bg:#f7f8fa; --card:#fff; --card2:#f1f5f9; --ink:#0f172a; --mut:#5b6b7c; --line:#e2e8f0; --shadow:0 10px 30px rgba(15,23,42,.07); --heroA:#eff6ff; --heroB:#f0fdfa; }
+  html[data-theme="dark"]{ --bg:#0d1319; --card:#151e28; --card2:#1b2733; --ink:#e6eef6; --mut:#93a7ba; --line:#263646; --shadow:0 10px 30px rgba(0,0,0,.35); --heroA:#10203a; --heroB:#0b2a26; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:Vazirmatn,Inter,system-ui,sans-serif;line-height:1.75;transition:background .3s,color .3s;overflow-x:hidden}
+  html[lang="en"] body{font-family:Inter,Vazirmatn,system-ui,sans-serif}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+  nav{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--line)}
+  .navin{display:flex;align-items:center;gap:16px;padding:12px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px}
+  .brand small{display:block;font-size:11px;color:var(--mut);font-weight:600}
+  .navlinks{display:flex;gap:18px;margin-inline-start:12px;font-size:14px;font-weight:600}
+  .navlinks a{color:var(--mut);text-decoration:none}
+  .navlinks a:hover{color:var(--blue2)}
+  @media(max-width:820px){.navlinks{display:none}}
+  .navbtns{margin-inline-start:auto;display:flex;gap:8px}
+  .navbtns button,.chipbtn{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 13px;cursor:pointer}
+  .hero{background:linear-gradient(160deg,var(--heroA),var(--heroB));border-bottom:1px solid var(--line);padding:56px 0 64px}
+  .hero h1{font-size:clamp(28px,4.6vw,46px);font-weight:900;line-height:1.25;max-width:780px}
+  .hero h1 .b{color:var(--blue2)} .hero h1 .t{color:var(--teal)}
+  .hero p.lead{color:var(--mut);font-size:16.5px;max-width:700px;margin-top:14px}
+  .form{margin-top:26px;display:flex;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:var(--shadow);max-width:760px}
+  .form input{flex:1;border:none;background:transparent;padding:14px 16px;font:inherit;font-size:15.5px;color:var(--ink);outline:none;direction:ltr;text-align:left;min-width:0}
+  .form button{border:none;background:var(--blue2);color:#fff;font:inherit;font-size:15.5px;font-weight:800;padding:14px 30px;border-radius:12px;cursor:pointer}
+  .form button:hover{background:var(--blue)}
+  .form button:disabled{opacity:.6;cursor:wait}
+  @media(max-width:600px){.form{flex-direction:column}.form button{width:100%}}
+  .trust{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .trust span{font-size:12.5px;font-weight:700;color:var(--teal);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 13px}
+  .sample{margin-top:12px;font-size:13.5px;color:var(--mut)}
+  .sample button{background:none;border:none;color:var(--blue2);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;text-decoration:underline}
+  .recent{margin-top:10px;display:flex;gap:7px;flex-wrap:wrap}
+  .recent button{font-size:12px;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:4px 11px;cursor:pointer;font:inherit}
+  section{padding:52px 0 8px}
+  h2.sec{font-size:clamp(22px,3.4vw,32px);font-weight:900}
+  p.secsub{color:var(--mut);max-width:720px;margin-top:8px;font-size:15px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+  @media(max-width:820px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+  .step .n{width:40px;height:40px;border-radius:12px;background:var(--blue2);color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px}
+  .step h3{font-size:17px;margin:13px 0 6px}
+  .step p{color:var(--mut);font-size:14px}
+  .cats7{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+  @media(max-width:920px){.cats7{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.cats7{grid-template-columns:1fr}}
+  .catcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+  .catcard .ic{font-size:26px}
+  .catcard h3{font-size:16.5px;margin:9px 0 4px}
+  .catcard .w{font-size:12px;color:var(--blue2);font-weight:800}
+  .catcard p{color:var(--mut);font-size:13.5px;margin-top:7px}
+  .catcard ul{margin-top:9px}
+  .catcard li{font-size:13px;color:var(--mut);margin-inline-start:17px;line-height:1.9}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+  .scan{margin-top:26px}
+  .stage{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);opacity:.45}
+  .stage:last-child{border-bottom:none}
+  .stage.run,.stage.done{opacity:1}
+  .stage .dot{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;color:#fff}
+  .stage.run .dot{border-color:var(--blue2);animation:spin 1s linear infinite;border-top-color:transparent}
+  .stage.done .dot{background:var(--pass);border-color:var(--pass)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .stage b{flex:1;font-size:14.5px}
+  .stage .st{font-size:12.5px;color:var(--mut)}
+  .stage .sc{font-weight:900;font-size:17px;color:var(--blue2)}
+  .resgrid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;margin-top:26px;align-items:start}
+  .resgrid>*{min-width:0}
+  .tablewrap{overflow-x:auto}
+  .tablewrap table{min-width:560px}
+  @media(max-width:920px){.resgrid{grid-template-columns:1fr}}
+  .gauge{text-align:center}
+  .verdict{font-size:15px;margin-top:8px}
+  .confchip{display:inline-block;margin-top:9px;font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--mut)}
+  .unknowns{margin-top:15px;background:var(--card2);border-radius:13px;padding:14px;font-size:12.5px;color:var(--mut);text-align:start}
+  .unknowns b{color:var(--ink)}
+  .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:600px){.metrics{grid-template-columns:repeat(2,1fr)}}
+  .metric{background:var(--card2);border-radius:14px;padding:15px;text-align:center}
+  .metric .v{font-size:21px;font-weight:900;color:var(--blue2)}
+  .metric .l{font-size:12px;color:var(--mut);margin-top:2px}
+  .catrow{border:1px solid var(--line);border-radius:15px;padding:17px;margin-top:12px;background:var(--card)}
+  .catrow .hd{display:flex;align-items:center;gap:11px;cursor:pointer}
+  .catrow .hd b{font-size:15.5px;flex:1}
+  .catrow .score{font-weight:900;font-size:19px}
+  .bar{height:10px;border-radius:99px;background:var(--card2);overflow:hidden;margin-top:11px}
+  .bar i{display:block;height:100%;border-radius:99px;transition:width .8s}
+  .catrow .why{font-size:13px;color:var(--mut);margin-top:8px}
+  .finding{border-inline-start:4px solid var(--line);background:var(--card2);border-radius:11px;padding:12px 14px;margin-top:9px}
+  .finding.Critical{border-inline-start-color:var(--crit)} .finding.Warning{border-inline-start-color:var(--warn)}
+  .finding.Pass{border-inline-start-color:var(--pass)} .finding.Info{border-inline-start-color:var(--info)}
+  .finding .hd2{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+  .finding b{font-size:14px}
+  .sev{font-size:11px;font-weight:800}
+  .sev.Critical{color:var(--crit)} .sev.Warning{color:var(--warn)} .sev.Pass{color:var(--pass)} .sev.Info{color:var(--info)}
+  .conf{font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+  .finding .ev{font-size:12.5px;color:var(--mut);margin-top:4px;word-break:break-word}
+  .finding .fix{font-size:12.5px;margin-top:3px}
+  table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13.5px}
+  th,td{padding:11px 9px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+  th{color:var(--mut);font-size:12.5px}
+  .pill{font-size:11px;font-weight:800;border-radius:999px;padding:2px 10px;white-space:nowrap}
+  .pill.hi{background:#fee2e2;color:#b91c1c} .pill.mid{background:#fef3c7;color:#b45309} .pill.lo{background:#dcfce7;color:#15803d}
+  html[data-theme="dark"] .pill.hi{background:#451a1a;color:#fca5a5} html[data-theme="dark"] .pill.mid{background:#453410;color:#fcd34d} html[data-theme="dark"] .pill.lo{background:#12351f;color:#86efac}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .tab{border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:10px;padding:8px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+  .tab.sel{background:var(--blue2);color:#fff;border-color:transparent}
+  .search{margin-top:12px;width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:11px;padding:11px 14px;font:inherit;font-size:14px}
+  .method{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+  @media(max-width:820px){.method{grid-template-columns:1fr}}
+  .formula{background:var(--card2);border-radius:13px;padding:16px;font-size:14px;text-align:center;font-weight:700}
+  .faq{margin-top:22px;display:grid;gap:11px}
+  .qa{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:17px 20px;box-shadow:var(--shadow)}
+  .qa b{font-size:15.5px;cursor:pointer;display:block}
+  .qa p{color:var(--mut);font-size:14px;margin-top:8px}
+  .err{margin-top:18px;padding:15px;border:1px solid var(--crit);border-radius:13px;font-size:14px;background:var(--card)}
+  .cta{background:linear-gradient(135deg,var(--blue2),var(--teal));color:#fff;border-radius:20px;padding:34px;text-align:center;margin-top:40px}
+  .cta h2{font-size:24px;font-weight:900}
+  .cta p{opacity:.9;margin-top:8px;font-size:14.5px}
+  .cta button{margin-top:17px;border:none;background:#fff;color:var(--blue);font:inherit;font-weight:900;font-size:15px;padding:13px 30px;border-radius:12px;cursor:pointer}
+  footer{border-top:1px solid var(--line);margin-top:52px;padding:26px 0 40px;color:var(--mut);font-size:13px}
+  footer a{color:var(--blue2);text-decoration:none;font-weight:700}
+  .footgrid{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+  .samplecard{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .samplecard .num{font-size:44px;font-weight:900;color:var(--teal)}
+  @media print{ nav,.hero .form,.trust,.sample,.recent,.cta,.navbtns{display:none} }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="module">
+import { h, render } from "https://esm.sh/preact@10.24.3";
+import { useState, useEffect } from "https://esm.sh/preact@10.24.3/hooks";
+import htm from "https://esm.sh/htm@3.1.1";
+const html = htm.bind(h);
+const API_BASE = "https://agentic-seo-audit.apominer.workers.dev";
+const STAGES = ["technical","content","onpage","schema","performance","images","geo"];
+const WEIGHTS = { technical:25, content:20, onpage:15, schema:15, performance:10, images:10, geo:5 };
+const ICONS = { technical:"🛠️", content:"✍️", onpage:"🏷️", schema:"🧩", performance:"⚡", images:"🖼️", geo:"🤖" };
+const EFFORT = { title:"low", metaDesc:"low", canonical:"low", altCoverage:"low", lazyLoading:"low", dimensions:"low", llmsTxt:"low", securityHeaders:"mid", sitemapExists:"mid", singleH1:"low", openGraph:"low", twitterCard:"low", htmlLang:"low", compression:"mid", robotsExists:"low", brokenLinks:"mid", redirectChain:"mid", wordCount:"high", answerBlock:"mid", eeatSignals:"mid", psiScore:"high", lcp:"high", imageWeight:"mid", jsDependence:"high", schemaProps:"mid", jsonLdPresent:"mid", headingStructure:"mid", readability:"mid", internalLinks:"mid", aiSearchAllowed:"low", aiAccess:"low", qaHeadings:"low", entitySchema:"mid", richTypes:"mid", resourceCount:"high", htmlSize:"mid", responseFast:"mid", ttfb:"mid", viewport:"low", hreflang:"mid", canonicalSelf:"low", llmsLinks:"low", llmsVersion:"low", freshness:"low", scannable:"low", modernFormats:"mid", indexable:"low", xRobotsNoindex:"low", crawlAllowed:"low", urlQuality:"high", status200:"high", https:"mid", faqRestricted:"low", howtoDeprecated:"low", deprecatedTypes:"low" };
+
+const T = {
+fa:{ dir:"rtl", brand:"Agentic SEO", brandSub:"بررسی سئو و GEO",
+ nav:{ tool:"ابزار بررسی", checks:"چه چیزهایی بررسی می‌شود", method:"روش امتیازدهی", faq:"پرسش‌های متداول" },
+ heroH:'سایتت برای <span class="b">گوگل</span> و <span class="t">هوش مصنوعی</span> چقدر آماده است؟',
+ heroP:"آدرس سایت را وارد کن تا در چند ثانیه یک کارنامهٔ کامل بگیری: امتیاز سلامت، یافته‌های مستند به ترتیب اولویت و برنامهٔ اقدام مشخص. هر عدد دلیلش را کنارش دارد؛ هیچ امتیازی حدسی نیست.",
+ ph:"https://example.com", run:"بررسی کن", running:"در حال بررسی…", again:"بررسی دوباره",
+ trust:["رایگان","بدون ثبت‌نام","۵۰+ بررسی واقعی","گزارش با شواهد"],
+ sample:"نمونهٔ واقعی:", recent:"بررسی‌های اخیر تو:",
+ stepsH:"چطور کار می‌کند؟", stepsSub:"سه قدم ساده؛ بدون نصب، بدون حساب کاربری.",
+ steps:[["آدرس را وارد کن","لینک صفحه‌ای را که می‌خواهی بررسی شود وارد کن؛ صفحهٔ اصلی یا هر صفحهٔ مهم دیگر."],["هفت مرحله اسکن می‌شود","موتور ما صفحه را زنده می‌خواند و فنی، محتوا، اسکیما، سرعت، تصاویر و آمادگی هوش مصنوعی را می‌سنجد."],["کارنامه و برنامهٔ اقدام بگیر","امتیاز کلی، دلیل هر دسته، یافته‌ها با شواهد و فهرست کارها به ترتیب اولویت و تلاش."]],
+ checksH:"چه چیزهایی بررسی می‌شود؟", checksSub:"هفت دسته با وزن مشخص؛ مجموعاً بیش از پنجاه بررسی مستند روی هر صفحه.",
+ stages:{ technical:"فنی و کرال", content:"کیفیت محتوا", onpage:"درون‌صفحه‌ای", schema:"دادهٔ ساخت‌یافته", performance:"عملکرد و سرعت", images:"تصاویر", geo:"آمادگی GEO (هوش مصنوعی)" },
+ stageDesc:{ technical:"آیا موتور جست‌وجو می‌تواند سایتت را بخواند و ایندکس کند؟", content:"آیا محتوا عمیق، خوانا و قابل استناد است؟", onpage:"عنوان، توضیح و نشانه‌های صفحه درست‌اند؟", schema:"دادهٔ ساخت‌یافته معتبر و واجد نمایش است؟", performance:"صفحه سریع باز می‌شود و تجربهٔ کاربر خوب است؟", images:"تصاویر سبک، توصیف‌شده و درست‌اند؟", geo:"هوش مصنوعی می‌تواند سایتت را پیدا و استناد کند؟" },
+ stageChecks:{ technical:["HTTPS و وضعیت پاسخ","robots.txt و سیاست کرالرها","سایت‌مپ و تازگی آن","کاننیکال و قابلیت ایندکس","ریدایرکت و لینک شکسته","هدرهای امنیتی"],
+ content:["حجم و عمق متن","ساختار تیترها","خوانایی","بلوک پاسخ مستقیم","نشانه‌های اعتماد و تازگی","وابستگی به جاوااسکریپت"],
+ onpage:["عنوان و توضیح متا","Open Graph و کارت توییتر","لینک‌های داخلی","زبان صفحه","کیفیت آدرس"],
+ schema:["JSON-LD معتبر","انواع و ویژگی‌های الزامی","هشدار اسکیماهای منسوخ","انواع واجد ریچ‌نتیجه"],
+ performance:["امتیاز PageSpeed موبایل","LCP و CLS و INP","حجم و تعداد منابع","فشرده‌سازی و سرعت پاسخ"],
+ images:["متن جایگزین","بارگذاری تنبل","ابعاد و قالب مدرن","وزن فایل"],
+ geo:["فایل llms.txt","دسترسی کرالرهای جست‌وجوی AI","تیترهای پرسشی","اسکیمای موجودیت"] },
+ weight:"وزن در امتیاز کلی:",
+ scanning:"در حال اسکن…", queued:"در صف",
+ scoreOf:"از ۱۰۰", bands:{ excellent:"عالی", good:"خوب", needsWork:"نیازمند بهبود", poor:"ضعیف", unknown:"نامشخص" },
+ verdict:{ excellent:"سایتت در وضعیت عالی است؛ چند بهبود کوچک آن را کامل می‌کند.", good:"پایهٔ سایتت سالم است؛ چند اصلاح مشخص آن را به سطح عالی می‌رساند.", needsWork:"سایتت دیده می‌شود ولی کاستی‌های مهمی دارد که با اصلاحشان جهش می‌کند.", poor:"موانع جدی جلوی دیده‌شدن سایتت است؛ از فهرست اولویت‌ها شروع کن.", unknown:"" },
+ confLabel:"اطمینان امتیاز:", conf:{ High:"بالا", Medium:"متوسط", Low:"پایین" },
+ unknownsTitle:"این بررسی چه چیزهایی را نمی‌سنجد؟",
+ unknowns:{ indexation:"وضعیت واقعی ایندکس و رتبه — فقط در سرچ کنسول", traffic:"ترافیک و کلیک واقعی", jsRendering:"رندر جاوااسکریپت سمت کاربر — اسکن روی HTML خام است", psiField:"دادهٔ میدانی PageSpeed این بار برنگشت؛ عملکرد بر پایهٔ نشانه‌های محلی است" },
+ metrics:{ ms:"زمان پاسخ (ms)", words:"کلمات محتوا", links:"لینک داخلی", images:"تصویر", schema:"نوع اسکیما", htmlKB:"حجم HTML (KB)" },
+ catsH:"کارنامهٔ دسته‌ها", why:(p,d,pen)=>`${p} نقطهٔ قوت · ${d} کاستی${pen?` · جریمهٔ شدت ${pen}−`:""}`,
+ just:(pos,def)=> (pos?`بالا کشیده با: ${pos}. `:"") + (def?`پایین کشیده با: ${def}.`:""),
+ actionsH:"برنامهٔ اقدام اولویت‌بندی‌شده", actionsSub:"به ترتیب اجرا؛ اول کارهایی که بیشترین اثر را با کمترین تلاش دارند.",
+ th:{ pri:"اولویت", act:"اقدام", cat:"دسته", imp:"اثر", eff:"تلاش" },
+ impact:{ Critical:"زیاد", Warning:"متوسط" }, effort:{ low:"کم", mid:"متوسط", high:"زیاد" },
+ findingsH:"همهٔ یافته‌ها", findingsSub:"هر یافته با شدت، اطمینان و شواهد قابل مشاهده. برای دیدن جزئیات هر دسته روی آن بزن.",
+ sev:{ Critical:"بحرانی", Warning:"هشدار", Pass:"قبول", Info:"اطلاع" }, confF:{ Confirmed:"قطعی", Likely:"محتمل", Hypothesis:"فرضیه" },
+ evidence:"شواهد:", fix:"اصلاح:", all:"همه", searchPh:"جست‌وجو در یافته‌ها…",
+ copyReport:"کپی گزارش Markdown", copied:"کپی شد ✓", printReport:"چاپ / PDF",
+ methodH:"امتیازها چطور ساخته می‌شوند؟", methodSub:"شفاف و قابل بازتولید؛ همان روبریک اسکیل Agentic SEO که در گیت‌هاب عمومی است.",
+ methodCards:[["فرمول هر دسته","امتیاز پایه = نقاط قوت ÷ (نقاط قوت + کاستی‌ها) × ۱۰۰. سپس جریمهٔ شدت کم می‌شود: هر یافتهٔ بحرانی ۱۵ و هر هشدار ۵، حداکثر ۵۰. امتیاز کلی میانگین وزنی هفت دسته است."],
+ ["برچسب اطمینان","قطعی یعنی مستقیم از صفحه خوانده شده. محتمل یعنی نشانهٔ قوی هست ولی تأیید کامل ممکن نیست. فرضیه یعنی فقط یک سرنخ. هیچ یافته‌ای بدون شواهد امتیاز را تکان نمی‌دهد."],
+ ["داده از کجا می‌آید؟","صفحه در لحظهٔ بررسی زنده خوانده می‌شود؛ robots و سایت‌مپ و llms.txt جدا سنجیده می‌شوند و عملکرد از PageSpeed Insights گوگل می‌آید. دادهٔ قالبی یا از پیش آماده وجود ندارد."],
+ ["حدود بررسی","این ابزار یک صفحه را می‌سنجد، نه کل سایت و نه رتبهٔ واقعی. برای ایندکس و ترافیک باید سرچ کنسول را ببینی؛ جعبهٔ ناشناخته‌ها در هر گزارش همین را صریح می‌گوید."]],
+ sampleH:"یک نمونهٔ واقعی", sampleSub:"نتیجهٔ اسکن همین ابزار روی سایت Antigravity Cleaner؛ با کلیک روی نمونه، خودت هم می‌توانی اجراش کنی.",
+ sampleNote:"۷ دسته · ۵۳ یافته · ۷ اقدام اولویت‌دار · اطمینان متوسط (بدون دادهٔ میدانی PageSpeed)",
+ faqH:"پرسش‌های متداول",
+ faqs:[["این ابزار دقیقاً چه کار می‌کند؟","صفحهٔ تو را زنده می‌خواند و بیش از پنجاه بررسی سئو و GEO رویش اجرا می‌کند: از robots و سایت‌مپ تا اسکیما و سرعت و آمادگی برای پاسخ‌های هوش مصنوعی. خروجی یک امتیاز کلی، کارنامهٔ هفت دسته و برنامهٔ اقدام اولویت‌بندی‌شده است."],
+ ["امتیاز چقدر قابل اعتماد است؟","هر یافته شواهد و برچسب اطمینان دارد و دلیل هر امتیاز روی صفحه نوشته می‌شود. وقتی دادهٔ میدانی PageSpeed برنگردد، اطمینان امتیاز «متوسط» اعلام می‌شود و در جعبهٔ ناشناخته‌ها صریح گفته می‌شود چه چیزی سنجیده نشده."],
+ ["GEO یعنی چه و چرا مهم است؟","GEO یعنی آماده‌سازی برای موتورهای پاسخ هوش مصنوعی مثل ChatGPT و Perplexity. اگر کرالرهای جست‌وجوی آن‌ها به سایتت دسترسی داشته باشند و محتوا پاسخ مستقیم بدهد، در پاسخ‌هایشان استناد می‌شوی؛ این ترافیک تازه‌ای است که سئوی کلاسیک به‌تنهایی نمی‌آورد."],
+ ["چرا امتیاز من با ابزارهای دیگر فرق دارد؟","هر ابزار وزن و دامنهٔ خودش را دارد. ما یک صفحه را با روبریک شفاف اسکیل Agentic SEO می‌سنجیم و دلیل هر عدد را نشان می‌دهیم؛ ابزارهای کرال کل سایت یا دادهٔ بک‌لینک دامنهٔ دیگری دارند."],
+ ["از کجا شروع کنم؟","از برنامهٔ اقدام: اول موانع بحرانی، بعد بردهای سریع با تلاش کم. معمولاً اصلاح عنوان و توضیح متا، متن جایگزین تصاویر و ثبت سایت‌مپ بیشترین اثر فوری را دارند."],
+ ["دادهٔ سایتم کجا می‌رود؟","اسکن روی سرور لبهٔ کلودفلر اجرا می‌شود و چیزی ذخیره نمی‌شود؛ فقط آدرس صفحه خوانده می‌شود. بررسی‌های اخیرت فقط در مرورگر خودت می‌مانند."]],
+ growthH:"پیشنهادهای رشد و دیده‌شدن در هوش مصنوعی", growthSub:"بر اساس نتیجهٔ همین اسکن؛ کارهایی که بیرون از صفحه انجام می‌شوند و ارجاع از گوگل و LLMها را می‌سازند.",
+ growth:{ bing:["در بینگ وبمستر ثبت کن و سایت‌مپ بفرست","جست‌وجوی ChatGPT از ایندکس بینگ می‌خواند؛ بدون ثبت در بینگ، این مسیر ارجاع بسته است. ثبت رایگان است و سایت‌مپ را همان‌جا ارسال کن."],
+ gsc:["در سرچ کنسول گوگل ثبت کن","ایندکس، رتبه و خطاهای کرال را فقط آنجا می‌بینی؛ سایت‌مپ را ارسال کن تا صفحه‌ها سریع‌تر ایندکس شوند."],
+ indexnow:["IndexNow را فعال کن","هر انتشار تازه همان لحظه به بینگ و یاندکس خبر می‌رسد؛ ایندکسِ تغذیه‌کنندهٔ ChatGPT تازه می‌ماند."],
+ agentfiles:["agent.md یا skill.md بساز","ایجنت‌های هوش مصنوعی فایل‌های متنی ساخت‌یافته را مستقیم می‌خوانند؛ معرفی، نصب و دستورهای کلیدی را در agent.md بگذار."],
+ llms:["llms.txt را کامل کن","معرفی کوتاه، لینک صفحه‌های کلیدی، نسخه و نکته‌های استنادی؛ همان چیزی که LLM هنگام پاسخ‌دادن دربارهٔ محصولت لازم دارد."],
+ qa:["محتوای پرسش‌وپاسخ اضافه کن","پرسش‌های واقعی کاربران با پاسخ مستقیم ۴۰ تا ۶۰ کلمه‌ای؛ مادهٔ خام استناد در پاسخ‌های هوش مصنوعی است."],
+ faqnote:["روی نمایش FAQ در گوگل حساب نکن","ریچ‌نتیجهٔ FAQ از مه ۲۰۲۶ پایان یافته؛ محتوای پرسش‌وپاسخ را برای خواننده و استخراج هوش مصنوعی نگه دار، نه برای نمایش گوگل."] },
+ learnH:"دیده‌شدن در عصر هوش مصنوعی یعنی چه؟", learnSub:"سه مسیر ارجاع تازه که سئوی کلاسیک به‌تنهایی نمی‌سازد.",
+ learn:[["🔎 بینگ، دروازهٔ ChatGPT","جست‌وجوی ChatGPT از ایندکس بینگ تغذیه می‌کند. سایتی که در بینگ ثبت و ایندکس نشده، از این مسیر ارجاع نمی‌گیرد؛ ثبت در Bing Webmaster و ارسال سایت‌مپ قدم اول است."],
+ ["⚡ IndexNow، ایندکس فوری","به‌جای انتظار برای کرال بعدی، با IndexNow هر صفحهٔ تازه یا به‌روزشده همان لحظه به بینگ و یاندکس معرفی می‌شود؛ برای سایت‌های فعال یعنی تازگی دائمی در پاسخ‌های AI."],
+ ["🤖 فایل‌های ایجنت‌خوان","llms.txt و agent.md و skill.md راهنمای ماشین‌خوان سایت تو هستند؛ ایجنت‌ها و LLMها از آن‌ها می‌فهمند محصولت چیست، چطور نصب می‌شود و به کجا ارجاع دهند."]],
+ roadH:"نقشهٔ راه نسخه‌های بعدی", roadSub:"این قابلیت‌ها در دست ساخت‌اند و به‌زودی به ابزار اضافه می‌شوند.",
+ soon:"به‌زودی",
+ road:[["📊 اتصال سرچ کنسول گوگل","ایندکس، رتبه و کلیک واقعی کنار امتیاز اسکن؛ تشخیص دقیق اینکه کدام صفحه دیده نمی‌شود و چرا."],
+ ["🔎 اتصال بینگ وبمستر","وضعیت ایندکس بینگ و ارجاع‌های ChatGPT مستقیم در گزارش."],
+ ["📈 اتصال اومامی و داشبوردهای آمار","ترافیک و رفتار کاربر کنار یافته‌های سئو؛ اثر هر اصلاح را با عدد ببین."],
+ ["🕸️ بررسی چندصفحه‌ای کل سایت","کرال کامل سایت با تشخیص عنوان تکراری، لینک شکسته و صفحات یتیم."],
+ ["📄 گزارش PDF و مقایسه با رقبا","خروجی رسمی برای مشتری و مقایسهٔ امتیاز با سایت‌های رقیب."],
+ ["⏰ مانیتورینگ دوره‌ای و هشدار","اسکن خودکار هفتگی و هشدار هنگام افت امتیاز یا خطای تازه."]],
+ navRoad:"نقشهٔ راه",
+ ctaH:"سایتت را همین حالا بررسی کن", ctaP:"کمتر از یک دقیقه طول می‌کشد و اولین قدم‌های بهبودت را مشخص می‌کند.", ctaB:"شروع بررسی",
+ footAbout:"Agentic SEO یک اسکیل متن‌باز برای بررسی سئو و GEO است؛ این ابزار نسخهٔ وب همان اسکیل است.",
+ footLinks:"پیوندها", errFetch:"سایت خوانده نشد. آدرس را بررسی کن و دوباره تلاش کن." },
+en:{ dir:"ltr", brand:"Agentic SEO", brandSub:"SEO & GEO Audit",
+ nav:{ tool:"Audit tool", checks:"What we check", method:"Scoring method", faq:"FAQ" },
+ heroH:'How ready is your site for <span class="b">Google</span> and <span class="t">AI answers</span>?',
+ heroP:"Enter your URL and get a full report card in seconds: a health score, evidence-backed findings ranked by priority, and a concrete action plan. Every number shows its derivation — nothing is guessed.",
+ ph:"https://example.com", run:"Audit", running:"Auditing…", again:"Audit again",
+ trust:["Free","No signup","50+ real checks","Evidence-backed report"],
+ sample:"Real sample:", recent:"Your recent audits:",
+ stepsH:"How it works", stepsSub:"Three simple steps; no install, no account.",
+ steps:[["Enter your URL","Paste the page you want audited — your homepage or any important page."],["Seven stages scan live","Our engine reads the page live and measures technical health, content, schema, speed, images and AI readiness."],["Get your report & plan","An overall score, the reason behind every category, findings with evidence, and tasks ranked by priority and effort."]],
+ checksH:"What do we check?", checksSub:"Seven weighted categories; 50+ evidence-based checks on every page.",
+ stages:{ technical:"Technical & crawl", content:"Content quality", onpage:"On-page", schema:"Structured data", performance:"Performance & speed", images:"Images", geo:"GEO (AI readiness)" },
+ stageDesc:{ technical:"Can search engines read and index your site?", content:"Is the content deep, readable and citable?", onpage:"Are titles, descriptions and page signals right?", schema:"Is structured data valid and display-eligible?", performance:"Does the page load fast with good UX?", images:"Are images light, described and correct?", geo:"Can AI engines find and cite your site?" },
+ stageChecks:{ technical:["HTTPS & response status","robots.txt & crawler policy","Sitemap & freshness","Canonical & indexability","Redirects & broken links","Security headers"],
+ content:["Text depth","Heading structure","Readability","Direct answer block","Trust & freshness signals","JS rendering dependence"],
+ onpage:["Title & meta description","Open Graph & Twitter card","Internal links","Page language","URL quality"],
+ schema:["Valid JSON-LD","Types & required properties","Deprecated schema warnings","Rich-result eligible types"],
+ performance:["PageSpeed mobile score","LCP, CLS, INP","HTML size & resources","Compression & response speed"],
+ images:["Alt text","Lazy loading","Dimensions & modern formats","File weight"],
+ geo:["llms.txt file","AI search crawler access","Question headings","Entity schema"] },
+ weight:"Weight in overall score:",
+ scanning:"Scanning…", queued:"Queued",
+ scoreOf:"out of 100", bands:{ excellent:"Excellent", good:"Good", needsWork:"Needs work", poor:"Poor", unknown:"Unknown" },
+ verdict:{ excellent:"Your site is in great shape; a few small fixes complete it.", good:"Your foundation is healthy; a few specific fixes take it to excellent.", needsWork:"Your site is visible but has important gaps worth fixing.", poor:"Serious blockers stand between your site and visibility; start with the priority list.", unknown:"" },
+ confLabel:"Score confidence:", conf:{ High:"High", Medium:"Medium", Low:"Low" },
+ unknownsTitle:"What this audit does not measure",
+ unknowns:{ indexation:"Real indexation and rankings — Search Console only", traffic:"Real traffic and clicks", jsRendering:"Client-side JS rendering — the scan reads raw HTML", psiField:"PageSpeed field data did not return this run; performance uses local signals" },
+ metrics:{ ms:"Response time (ms)", words:"Content words", links:"Internal links", images:"Images", schema:"Schema types", htmlKB:"HTML size (KB)" },
+ catsH:"Category report card", why:(p,d,pen)=>`${p} strengths · ${d} deficits${pen?` · severity penalty −${pen}`:""}`,
+ just:(pos,def)=> (pos?`Lifted by: ${pos}. `:"") + (def?`Dragged by: ${def}.`:""),
+ actionsH:"Prioritized action plan", actionsSub:"In execution order — highest impact for the least effort first.",
+ th:{ pri:"Priority", act:"Action", cat:"Category", imp:"Impact", eff:"Effort" },
+ impact:{ Critical:"High", Warning:"Medium" }, effort:{ low:"Low", mid:"Medium", high:"High" },
+ findingsH:"All findings", findingsSub:"Every finding with severity, confidence and observable evidence. Tap a category to expand it.",
+ sev:{ Critical:"Critical", Warning:"Warning", Pass:"Pass", Info:"Info" }, confF:{ Confirmed:"Confirmed", Likely:"Likely", Hypothesis:"Hypothesis" },
+ evidence:"Evidence:", fix:"Fix:", all:"All", searchPh:"Search findings…",
+ copyReport:"Copy Markdown report", copied:"Copied ✓", printReport:"Print / PDF",
+ methodH:"How are scores built?", methodSub:"Transparent and reproducible — the same rubric as the open-source Agentic SEO skill.",
+ methodCards:[["Category formula","Base = strengths ÷ (strengths + deficits) × 100. Then severity penalties apply: Critical −15, Warning −5, capped at −50. The overall score is the weighted average of seven categories."],
+ ["Confidence labels","Confirmed means read directly from the page. Likely means strong signals without full proof. Hypothesis means a clue only. No finding moves the score without evidence."],
+ ["Where data comes from","The page is fetched live at audit time; robots, sitemap and llms.txt are checked separately and performance comes from Google PageSpeed Insights. There is no canned or templated data."],
+ ["Scope limits","This tool audits one page, not the whole site or real rankings. Indexation and traffic live in Search Console; the unknowns box in every report says so explicitly."]],
+ sampleH:"A real sample", sampleSub:"This tool's scan of the Antigravity Cleaner site — run it yourself with the sample link.",
+ sampleNote:"7 categories · 53 findings · 7 prioritized actions · Medium confidence (no PageSpeed field data)",
+ faqH:"Frequently asked questions",
+ faqs:[["What exactly does this tool do?","It reads your page live and runs 50+ SEO and GEO checks: robots and sitemap, schema, speed, and readiness for AI answers. You get an overall score, a seven-category report card and a prioritized action plan."],
+ ["How reliable is the score?","Every finding carries evidence and a confidence label, and each score shows its derivation on the page. When PageSpeed field data does not return, confidence is declared Medium and the unknowns box states what was not measured."],
+ ["What is GEO and why does it matter?","GEO is readiness for AI answer engines like ChatGPT and Perplexity. If their search crawlers can access your site and your content answers directly, you get cited in their answers — traffic classic SEO alone does not bring."],
+ ["Why does my score differ from other tools?","Every tool has its own weights and scope. We audit one page with the transparent Agentic SEO rubric and show the reason behind each number; full-site crawlers or backlink tools measure a different scope."],
+ ["Where should I start?","With the action plan: critical blockers first, then low-effort quick wins. Title/meta fixes, image alt text and sitemap submission usually give the fastest gains."],
+ ["Where does my site data go?","The scan runs on Cloudflare's edge and nothing is stored; only the page URL is read. Your recent audits stay in your own browser."]],
+ growthH:"Growth & AI-visibility recommendations", growthSub:"Based on this scan — off-page steps that build referrals from Google and LLMs.",
+ growth:{ bing:["Register in Bing Webmaster & submit sitemap","ChatGPT search reads Bing's index; without Bing registration this referral path is closed. Registration is free — submit your sitemap there."],
+ gsc:["Register in Google Search Console","Indexation, rankings and crawl errors live only there; submit the sitemap so pages index faster."],
+ indexnow:["Enable IndexNow","Every new publish reaches Bing and Yandex instantly, keeping the index that feeds ChatGPT fresh."],
+ agentfiles:["Create agent.md or skill.md","AI agents read structured text files directly; put the intro, install steps and key commands in agent.md."],
+ llms:["Complete your llms.txt","Short intro, key page links, version and citable facts — exactly what an LLM needs when answering about your product."],
+ qa:["Add Q&A content","Real user questions with direct 40–60 word answers; the raw material for citations in AI answers."],
+ faqnote:["Do not count on FAQ display in Google","FAQ rich results ended in May 2026; keep Q&A content for readers and AI extraction, not for Google display."] },
+ learnH:"What does AI-era visibility mean?", learnSub:"Three new referral paths classic SEO alone does not build.",
+ learn:[["🔎 Bing, the ChatGPT gateway","ChatGPT search draws on Bing's index. A site not registered and indexed in Bing gets no referrals from this path; Bing Webmaster registration plus sitemap submission is step one."],
+ ["⚡ IndexNow, instant indexing","Instead of waiting for the next crawl, IndexNow announces every new or updated page to Bing and Yandex immediately — permanent freshness in AI answers for active sites."],
+ ["🤖 Agent-readable files","llms.txt, agent.md and skill.md are your site's machine-readable guide; agents and LLMs learn from them what your product is, how to install it and where to refer users."]],
+ roadH:"Roadmap — coming next", roadSub:"These capabilities are in the works and will join the tool soon.",
+ soon:"Coming soon",
+ road:[["📊 Google Search Console connection","Real indexation, rankings and clicks beside the scan score; see exactly which page is invisible and why."],
+ ["🔎 Bing Webmaster connection","Bing index status and ChatGPT referrals directly in the report."],
+ ["📈 Umami & analytics dashboards","Traffic and user behavior beside SEO findings; measure every fix with numbers."],
+ ["🕸️ Full multi-page site crawl","Whole-site crawl with duplicate titles, broken links and orphan pages."],
+ ["📄 PDF reports & competitor comparison","Client-ready exports and score comparison against rival sites."],
+ ["⏰ Periodic monitoring & alerts","Automatic weekly scans with alerts on score drops or new errors."]],
+ navRoad:"Roadmap",
+ ctaH:"Audit your site right now", ctaP:"It takes under a minute and shows your first improvement steps.", ctaB:"Start audit",
+ footAbout:"Agentic SEO is an open-source skill for SEO and GEO audits; this tool is its web edition.",
+ footLinks:"Links", errFetch:"The site could not be read. Check the URL and try again." }
+};
+
+const FD = {
+fa:{ https:["HTTPS فعال است","—"], status200:["صفحه با وضعیت ۲۰۰ پاسخ می‌دهد","—"], ttfb:["زمان پاسخ سرور","سرور/هاست سریع‌تر یا کش فعال کن."],
+ robotsExists:["فایل robots.txt","robots.txt بساز و مسیر سایت‌مپ را در آن اعلام کن."],
+ aiSearchAllowed:["دسترسی کرالرهای جست‌وجوی هوش مصنوعی","کرالرهای جست‌وجوی AI (OAI-SearchBot، Claude-SearchBot، PerplexityBot، Meta-WebIndexer، DuckAssistBot) را مجاز کن تا در پاسخ‌های هوش مصنوعی استناد شوی."],
+ aiPolicyUnknown:["سیاست کرالر نامشخص است","robots.txt در ریشهٔ دامنه در دسترس نیست؛ سیاست کرالر از اینجا قابل تأیید نیست. سایت‌های پروژه‌ای روی دامنهٔ مشترک نمی‌توانند robots ریشه داشته باشند."],
+ aiTrainingPolicy:["سیاست کرالرهای آموزش","بستن کرالرهای آموزش (GPTBot، ClaudeBot…) انتخاب مالک است؛ روی دیده‌شدن در جست‌وجوی AI اثر ندارد."],
+ aiFetchPolicy:["سیاست واکشی‌های کاربرمحور","واکشی‌هایی مثل ChatGPT-User و Claude-User صفحه را برای کاربر باز می‌کنند؛ بستنشان تجربهٔ کاربر را کم می‌کند."],
+ crawlAllowed:["اجازهٔ کرال","ممنوعیت کلی کرال را بردار."],
+ sitemapExists:["سایت‌مپ","sitemap.xml بساز و در سرچ کنسول گوگل و بینگ ثبت کن."],
+ sitemapFresh:["تازگی سایت‌مپ","lastmodها را با هر انتشار به‌روز کن."],
+ canonical:["برچسب کاننیکال","به هر صفحه canonical خودارجاع اضافه کن."],
+ canonicalSelf:["کاننیکال به خود صفحه اشاره می‌کند","کاننیکال را به آدرس نهایی همین صفحه اصلاح کن."],
+ indexable:["قابلیت ایندکس","noindex را از صفحه‌های مهم بردار."],
+ xRobotsNoindex:["هدر X-Robots-Tag مانع ایندکس است","هدر noindex را از پاسخ سرور حذف کن."],
+ redirectChain:["زنجیرهٔ ریدایرکت","ریدایرکت‌ها را به حداکثر یک پرش برسان؛ حلقه را بشکن."],
+ brokenLinks:["لینک‌های داخلی شکسته","لینک‌های ۴۰۴ را اصلاح یا حذف کن."],
+ viewport:["متای viewport موبایل","متای viewport را اضافه کن تا صفحه موبایل‌فرندلی شود."],
+ hreflang:["برچسب‌های hreflang","نسخه‌های زبانی را با hreflang به هم وصل کن."],
+ securityHeaders:["هدرهای امنیتی","HSTS و CSP و X-Frame-Options و X-Content-Type-Options و Referrer-Policy را فعال کن."],
+ wordCount:["حجم محتوای متنی","محتوای صفحه را عمیق‌تر کن؛ صفحهٔ لاغر رتبه نمی‌گیرد."],
+ singleH1:["تعداد H1","فقط یک H1 نگه دار؛ بقیه را H2 کن."],
+ headingStructure:["ساختار تیترها","محتوا را با H2های معنادار بخش‌بندی کن."],
+ readability:["خوانایی متن","جمله‌ها را کوتاه‌تر و ساده‌تر کن."],
+ answerBlock:["بلوک پاسخ مستقیم","بالای صفحه یک پاراگراف پاسخ ۴۰ تا ۶۰ کلمه‌ای بگذار تا هوش مصنوعی استناد کند."],
+ freshness:["نشانهٔ تازگی","تاریخ انتشار/به‌روزرسانی را روی صفحه نشان بده."],
+ eeatSignals:["نشانه‌های اعتماد (E-E-A-T)","نویسنده، صفحهٔ درباره و راه تماس را مشخص کن."],
+ jsDependence:["وابستگی به رندر جاوااسکریپت","محتوای اصلی را در HTML خام هم بیاور تا کرالر بدون جاوااسکریپت ببیندش."],
+ scannable:["قابلیت اسکن","از لیست و جدول برای خوانایی سریع استفاده کن."],
+ title:["عنوان صفحه","عنوان را بین ۱۵ تا ۶۰ نویسه و شامل کلمهٔ کلیدی اصلی نگه دار."],
+ metaDesc:["توضیح متا","توضیح متا را ۷۰ تا ۱۶۰ نویسه و ترغیب‌کننده بنویس."],
+ openGraph:["تگ‌های Open Graph","og:title و og:description و og:image و og:url را کامل کن."],
+ twitterCard:["کارت توییتر","twitter:card را اضافه کن."],
+ internalLinks:["لینک‌های داخلی","به صفحه‌های مهم سایت لینک داخلی معنادار بده."],
+ externalLinks:["لینک‌های خارجی","—"], htmlLang:["زبان صفحه","ویژگی lang را روی تگ html بگذار."],
+ urlQuality:["کیفیت آدرس","آدرس را کوتاه و بدون پارامتر نگه دار."],
+ jsonLdPresent:["دادهٔ ساخت‌یافته JSON-LD","اسکیمای مناسب نوع صفحه اضافه کن."],
+ jsonLdValid:["اعتبار JSON-LD","خطای نحوی JSON را اصلاح کن."],
+ schemaTypes:["انواع اسکیما","—"],
+ faqRestricted:["اسکیمای FAQPage منسوخ شده است","ریچ‌نتیجهٔ FAQ از ۷ مه ۲۰۲۶ کاملاً پایان یافت؛ مارک‌آپ بی‌ضرر است ولی نمایشی ندارد. محتوای پرسش‌وپاسخ را نگه دار، روی نمایش گوگل حساب نکن."],
+ howtoDeprecated:["اسکیمای HowTo منسوخ است","ریچ‌نتیجهٔ HowTo از سپتامبر ۲۰۲۳ حذف شده؛ اثری در نمایش ندارد."],
+ deprecatedTypes:["انواع اسکیمای منسوخ","این انواع در سپتامبر ۲۰۲۵ از ریچ‌نتیجه حذف شدند؛ حذف یا جایگزینشان کن."],
+ schemaProps:["ویژگی‌های پیشنهادی اسکیما","ویژگی‌های گمشده را کامل کن تا اسکیما واجد نمایش شود."],
+ richTypes:["انواع واجد ریچ‌نتیجه","نوع مناسب صفحه را اضافه کن؛ مثلاً SoftwareApplication یا Article یا BreadcrumbList."],
+ microdata:["میکرودیتا","JSON-LD روش ترجیحی است."],
+ htmlSize:["حجم HTML","HTML را سبک کن."],
+ resourceCount:["تعداد منابع","تعداد اسکریپت و استایل را کم و ترکیب کن."],
+ compression:["فشرده‌سازی","gzip یا Brotli را فعال کن."],
+ responseFast:["سرعت پاسخ","کش و CDN سرعت پاسخ را بهتر می‌کنند."],
+ psiScore:["امتیاز PageSpeed موبایل","تصاویر و اسکریپت‌ها را بهینه کن و رندر مسدودکننده را کم کن."],
+ lcp:["LCP (بزرگ‌ترین عنصر)","عنصر اصلی را سبک و preload کن؛ هدف زیر ۲٫۵ ثانیه."],
+ cls:["CLS (پرش چیدمان)","برای تصاویر و بنرها ابعاد ثابت بگذار؛ هدف زیر ۰٫۱."],
+ inp:["INP (پاسخ‌گویی تعامل)","اسکریپت‌های سنگین را کم کن؛ هدف زیر ۲۰۰ میلی‌ثانیه."],
+ inpProxy:["INP میدانی هنوز نیست","دادهٔ میدانی CrUX هنوز جمع نشده؛ TBT آزمایشگاهی نماینده است."],
+ psiUnavailable:["PageSpeed در دسترس نبود","امتیاز عملکرد بر پایهٔ نشانه‌های محلی است."],
+ noImages:["تصویری در صفحه نیست","—"],
+ altCoverage:["متن جایگزین تصاویر","برای همهٔ تصاویر معنادار alt بنویس."],
+ lazyLoading:["بارگذاری تنبل تصاویر","به تصاویر زیر خط اول loading=lazy بده."],
+ dimensions:["ابعاد تصاویر","width و height بگذار تا چیدمان نپرد."],
+ modernFormats:["قالب‌های مدرن تصویر","WebP یا AVIF و srcset استفاده کن."],
+ imageWeight:["وزن تصاویر","تصاویر سنگین را فشرده و در اندازهٔ نمایش سرو کن."],
+ bingVerify:["ثبت در بینگ وبمستر","سایت را در Bing Webmaster ثبت کن و سایت‌مپ را بفرست؛ جست‌وجوی ChatGPT از ایندکس بینگ تغذیه می‌کند و این مسیر ارجاع LLMهاست."],
+ googleVerify:["ثبت در سرچ کنسول گوگل","سایت را در Google Search Console ثبت و سایت‌مپ را ارسال کن تا ایندکس و رتبه‌ات را ببینی."],
+ agentFiles:["فایل‌های خوانا برای ایجنت (agent.md / skill.md)","یک agent.md یا skill.md در ریشهٔ سایت بگذار: معرفی محصول، نصب، دستورها و لینک‌ها؛ ایجنت‌های هوش مصنوعی مستقیم از آن می‌خوانند."],
+ bingIndex:["حضور در ایندکس بینگ","حضور در بینگ را در Bing Webmaster بررسی کن؛ ثبت سایت و ارسال سایت‌مپ همان چیزی است که جست‌وجوی ChatGPT را تغذیه می‌کند."],
+ indexNowTip:["IndexNow برای ایندکس فوری","IndexNow را فعال کن تا هر انتشار یا به‌روزرسانی همان لحظه به بینگ و یاندکس برسد و ایندکسِ قابل‌استناد برای ChatGPT تازه بماند."],
+ llmsTxt:["فایل llms.txt","llms.txt بساز: معرفی کوتاه، لینک صفحه‌های کلیدی و نکته‌های استنادی."],
+ llmsLinks:["لینک‌های llms.txt","به راهنماها و صفحه‌های مهم لینک بده."],
+ llmsVersion:["نسخه در llms.txt","نسخه و سازگاری را بنویس تا پاسخ هوش مصنوعی غلط نگوید."],
+ aiAccess:["دسترسی جست‌وجوی هوش مصنوعی","کرالرهای جست‌وجوی AI را در robots مجاز کن."],
+ qaHeadings:["تیترهای پرسشی","تیترها را به شکل سؤال واقعی کاربر بنویس."],
+ entitySchema:["اسکیمای موجودیت","اسکیمای Organization یا WebSite اضافه کن."] },
+en:{ https:["HTTPS is active","—"], status200:["Page returns HTTP 200","—"], ttfb:["Server response time","Use faster hosting or enable caching."],
+ robotsExists:["robots.txt file","Create robots.txt and declare your sitemap in it."],
+ aiSearchAllowed:["AI search crawler access","Allow AI search crawlers (OAI-SearchBot, Claude-SearchBot, PerplexityBot, Meta-WebIndexer, DuckAssistBot) to be cited in AI answers."],
+ aiPolicyUnknown:["Crawler policy unknown","robots.txt is not reachable at the domain root, so crawler policy cannot be verified from here. Project sites on shared domains cannot serve a root robots.txt."],
+ aiTrainingPolicy:["Training crawler policy","Blocking training crawlers (GPTBot, ClaudeBot…) is an owner choice; it does not affect AI search visibility."],
+ aiFetchPolicy:["User-triggered fetch policy","Fetchers like ChatGPT-User and Claude-User open pages for users; blocking them reduces user experience."],
+ crawlAllowed:["Crawl permission","Remove the blanket crawl block."],
+ sitemapExists:["Sitemap","Create sitemap.xml and submit it in Google Search Console and Bing."],
+ sitemapFresh:["Sitemap freshness","Update lastmod dates on every publish."],
+ canonical:["Canonical tag","Add a self-referencing canonical to every page."],
+ canonicalSelf:["Canonical points to this page","Fix the canonical to this page's final URL."],
+ indexable:["Indexability","Remove noindex from important pages."],
+ xRobotsNoindex:["X-Robots-Tag blocks indexing","Remove the noindex response header."],
+ redirectChain:["Redirect chain","Reduce redirects to at most one hop; break loops."],
+ brokenLinks:["Broken internal links","Fix or remove 404 links."],
+ viewport:["Mobile viewport meta","Add the viewport meta so the page is mobile-friendly."],
+ hreflang:["hreflang tags","Connect language versions with hreflang."],
+ securityHeaders:["Security headers","Enable HSTS, CSP, X-Frame-Options, X-Content-Type-Options and Referrer-Policy."],
+ wordCount:["Visible text volume","Deepen the page content; thin pages do not rank."],
+ singleH1:["H1 count","Keep exactly one H1; demote the rest to H2."],
+ headingStructure:["Heading structure","Split content into meaningful H2 sections."],
+ readability:["Readability","Shorten and simplify sentences."],
+ answerBlock:["Direct answer block","Put a 40–60 word direct answer near the top so AI can cite it."],
+ freshness:["Freshness signal","Show a publish/update date on the page."],
+ eeatSignals:["Trust signals (E-E-A-T)","Name the author and link About/Contact pages."],
+ jsDependence:["JS rendering dependence","Ship main content in raw HTML so crawlers see it without JS."],
+ scannable:["Scannability","Use lists and tables for fast scanning."],
+ title:["Page title","Keep the title 15–60 characters with the main keyword."],
+ metaDesc:["Meta description","Write a compelling 70–160 character meta description."],
+ openGraph:["Open Graph tags","Complete og:title, og:description, og:image and og:url."],
+ twitterCard:["Twitter card","Add twitter:card."],
+ internalLinks:["Internal links","Link meaningfully to your important pages."],
+ externalLinks:["External links","—"], htmlLang:["Page language","Set the lang attribute on the html tag."],
+ urlQuality:["URL quality","Keep URLs short and parameter-free."],
+ jsonLdPresent:["JSON-LD structured data","Add schema matching the page type."],
+ jsonLdValid:["JSON-LD validity","Fix the JSON syntax error."],
+ schemaTypes:["Schema types","—"],
+ faqRestricted:["FAQPage schema is deprecated","FAQ rich results ended entirely on 7 May 2026; the markup is harmless but earns no display. Keep the Q&A content, do not count on Google display."],
+ howtoDeprecated:["HowTo schema is deprecated","HowTo rich results were removed in Sep 2023; no display effect."],
+ deprecatedTypes:["Deprecated schema types","These types lost rich results in Sep 2025; remove or replace them."],
+ schemaProps:["Recommended schema properties","Complete the missing properties so the schema is display-eligible."],
+ richTypes:["Rich-result eligible types","Add the right type for the page, e.g. SoftwareApplication, Article or BreadcrumbList."],
+ microdata:["Microdata","JSON-LD is the preferred format."],
+ htmlSize:["HTML size","Slim the HTML."],
+ resourceCount:["Resource count","Reduce and bundle scripts and stylesheets."],
+ compression:["Compression","Enable gzip or Brotli."],
+ responseFast:["Response speed","Caching and a CDN improve response time."],
+ psiScore:["PageSpeed mobile score","Optimize images/scripts and reduce render blocking."],
+ lcp:["LCP (largest element)","Make the hero element light and preload it; target under 2.5s."],
+ cls:["CLS (layout shift)","Give images and banners fixed dimensions; target under 0.1."],
+ inp:["INP (interaction responsiveness)","Trim heavy scripts; target under 200ms."],
+ inpProxy:["No field INP yet","CrUX field data is not collected yet; lab TBT is the proxy."],
+ psiUnavailable:["PageSpeed unavailable","Performance score uses local signals only."],
+ noImages:["No images on page","—"],
+ altCoverage:["Image alt text","Write alt text for every meaningful image."],
+ lazyLoading:["Image lazy loading","Add loading=lazy to below-the-fold images."],
+ dimensions:["Image dimensions","Set width and height to prevent layout shift."],
+ modernFormats:["Modern image formats","Use WebP/AVIF and srcset."],
+ imageWeight:["Image weight","Compress heavy images and serve display sizes."],
+ bingVerify:["Bing Webmaster registration","Register the site in Bing Webmaster and submit the sitemap; ChatGPT search draws on Bing's index — this is the LLM referral path."],
+ googleVerify:["Google Search Console registration","Register the site in Google Search Console and submit the sitemap to see indexation and rankings."],
+ agentFiles:["Agent-readable files (agent.md / skill.md)","Add an agent.md or skill.md at the site root: product intro, install steps, commands and links — AI agents read it directly."],
+ bingIndex:["Bing index presence","Verify Bing presence in Bing Webmaster; registering and submitting the sitemap is what feeds ChatGPT search."],
+ indexNowTip:["IndexNow instant indexing","Enable IndexNow so every publish/update reaches Bing and Yandex instantly, keeping the ChatGPT-visible index fresh."],
+ llmsTxt:["llms.txt file","Create llms.txt: short intro, key page links, citable facts."],
+ llmsLinks:["llms.txt links","Link to guides and key pages."],
+ llmsVersion:["Version in llms.txt","State version/compatibility so AI answers stay correct."],
+ aiAccess:["AI search access","Allow AI search crawlers in robots.txt."],
+ qaHeadings:["Question headings","Phrase headings as real user questions."],
+ entitySchema:["Entity schema","Add Organization or WebSite schema."] }
+};
+
+function scoreCategory(r){
+  const p = r.pos.length, d = r.def.length;
+  if (p + d === 0) return { score:null, base:null, penalty:0, positives:p, deficits:d };
+  const base = Math.round(p / (p + d) * 100);
+  const crit = r.findings.filter(f => f.severity === "Critical").length;
+  const warn = r.findings.filter(f => f.severity === "Warning").length;
+  const penalty = Math.min(50, crit * 15 + warn * 5);
+  return { score: Math.max(0, base - penalty), base, penalty, positives:p, deficits:d };
+}
+const scoreColor = s => s === null ? "var(--mut)" : s >= 90 ? "#16a34a" : s >= 70 ? "#22c55e" : s >= 50 ? "#d97706" : "#dc2626";
+
+function Gauge({ score }){
+  const r = 84, c = 2 * Math.PI * r, frac = (score || 0) / 100;
+  return html`<svg width="210" height="210" viewBox="0 0 210 210" role="img" aria-label="score">
+    <circle cx="105" cy="105" r=${r} fill="none" stroke="var(--card2)" stroke-width="15"/>
+    <circle cx="105" cy="105" r=${r} fill="none" stroke=${scoreColor(score)} stroke-width="15" stroke-linecap="round"
+      stroke-dasharray=${c} stroke-dashoffset=${c * (1 - frac)} transform="rotate(-90 105 105)" style="transition:stroke-dashoffset 1s"/>
+    <text x="105" y="102" text-anchor="middle" font-size="46" font-weight="900" fill="var(--ink)">${score ?? "—"}</text>
+    <text x="105" y="128" text-anchor="middle" font-size="13" fill="var(--mut)">/ 100</text>
+  </svg>`;
+}
+
+function Logo(){
+  return html`<svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true">
+    <rect x="2" y="2" width="36" height="36" rx="10" fill="#2563eb"/>
+    <circle cx="17" cy="17" r="8" fill="none" stroke="#fff" stroke-width="3"/>
+    <line x1="23" y1="23" x2="31" y2="31" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+    <polyline points="12,20 16,14 19,18 22,12" fill="none" stroke="#5eead4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`;
+}
+
+function App(){
+  const [lang, setLang] = useState(() => localStorage.getItem("aseo-lang") || "fa");
+  const [theme, setTheme] = useState(() => localStorage.getItem("aseo-theme") || "light");
+  const [url, setUrl] = useState("");
+  const [running, setRunning] = useState(false);
+  const [stageState, setStageState] = useState({});
+  const [results, setResults] = useState(null);
+  const [error, setError] = useState("");
+  const [filter, setFilter] = useState("All");
+  const [query, setQuery] = useState("");
+  const [openCat, setOpenCat] = useState(null);
+  const [openFaq, setOpenFaq] = useState(0);
+  const [copied, setCopied] = useState(false);
+  const [recent, setRecent] = useState(() => { try { return JSON.parse(localStorage.getItem("aseo-recent") || "[]"); } catch { return []; } });
+  const t = T[lang];
+
+  useEffect(() => { document.documentElement.lang = lang; document.documentElement.dir = t.dir; localStorage.setItem("aseo-lang", lang); }, [lang]);
+  useEffect(() => { document.documentElement.dataset.theme = theme; localStorage.setItem("aseo-theme", theme); }, [theme]);
+
+  async function run(target){
+    const u = (target || url).trim(); if (!u) return;
+    setRunning(true); setResults(null); setError(""); setStageState({}); setOpenCat(null);
+    const out = {};
+    try {
+      for (const s of STAGES) {
+        setStageState(st => ({ ...st, [s]: "run" }));
+        const r = await fetch(API_BASE + "/api/stage?url=" + encodeURIComponent(u) + "&stage=" + s);
+        const j = await r.json();
+        if (!r.ok) throw new Error(j.error || "failed");
+        out[s] = j;
+        setStageState(st => ({ ...st, [s]: "done" }));
+        setResults({ ...out });
+      }
+      const rec = [u, ...recent.filter(x => x !== u)].slice(0, 5);
+      setRecent(rec); localStorage.setItem("aseo-recent", JSON.stringify(rec));
+      document.getElementById("results")?.scrollIntoView({ behavior:"smooth" });
+    } catch (e) { setError(t.errFetch); }
+    setRunning(false);
+  }
+
+  const cats = results ? Object.fromEntries(STAGES.filter(s => results[s]).map(s => [s, scoreCategory(results[s])])) : null;
+  const overall = cats ? (() => { let tot = 0, w = 0; for (const s of STAGES) if (cats[s] && cats[s].score !== null) { tot += cats[s].score * WEIGHTS[s]; w += WEIGHTS[s]; } return w ? Math.round(tot / w) : null; })() : null;
+  const band = overall === null ? "unknown" : overall >= 90 ? "excellent" : overall >= 70 ? "good" : overall >= 50 ? "needsWork" : "poor";
+  const findings = results ? STAGES.flatMap(s => (results[s] ? results[s].findings.map(f => ({ stage:s, ...f })) : [])) : [];
+  const sevRank = { Critical:0, Warning:1, Info:2, Pass:3 };
+  const fd = code => FD[lang][code] || FD.en[code] || [code, "—"];
+  const shown = findings.filter(f => (filter === "All" || f.severity === filter) && (!query || (fd(f.code)[0] + f.evidence).toLowerCase().includes(query.toLowerCase())));
+  const actions = findings.filter(f => f.severity === "Critical" || f.severity === "Warning")
+    .sort((a,b) => (sevRank[a.severity] - sevRank[b.severity]) || ({low:0,mid:1,high:2}[EFFORT[a.code]||"mid"] - {low:0,mid:1,high:2}[EFFORT[b.code]||"mid"]));
+  const complete = results && STAGES.every(s => results[s]);
+  const psiOk = results && results.performance && results.performance.meta && results.performance.meta.psi !== null;
+  const confidence = complete ? (psiOk ? "High" : "Medium") : null;
+  const unknowns = ["indexation", "traffic", "jsRendering", ...(psiOk ? [] : ["psiField"])];
+  const M = complete ? {
+    ms: results.technical.meta.ms,
+    words: results.content.meta.wc,
+    links: results.onpage.meta.internal,
+    images: results.images.meta.count,
+    schema: results.schema.meta.types.length,
+    htmlKB: results.performance.meta.sizeKB } : null;
+
+  function justification(s){
+    const r = results[s]; if (!r) return "";
+    const posNames = r.findings.filter(f => f.severity === "Pass").slice(0, 3).map(f => fd(f.code)[0]);
+    const defNames = r.findings.filter(f => f.severity === "Critical" || f.severity === "Warning").slice(0, 3).map(f => fd(f.code)[0]);
+    return t.just(posNames.join("، "), defNames.join("، "));
+  }
+  const has = code => findings.some(f => f.code === code);
+  const passed = code => findings.some(f => f.code === code && f.severity === "Pass");
+  const growth = !complete ? [] : [
+    !passed("bingVerify") ? t.growth.bing : null,
+    !passed("googleVerify") ? t.growth.gsc : null,
+    t.growth.indexnow,
+    !passed("agentFiles") ? t.growth.agentfiles : null,
+    (!passed("llmsTxt") || findings.some(f => ["llmsLinks","llmsVersion"].includes(f.code) && f.severity !== "Pass")) ? t.growth.llms : null,
+    findings.some(f => f.code === "qaHeadings" && f.severity !== "Pass") || !passed("answerBlock") ? t.growth.qa : null,
+    has("faqRestricted") ? t.growth.faqnote : null,
+  ].filter(Boolean);
+
+  function reportMd(){
+    const L = [];
+    L.push("# Agentic SEO Audit — " + url, "", "Overall: " + overall + "/100 (" + t.bands[band] + ") · " + t.confLabel + " " + t.conf[confidence], "");
+    L.push("## " + t.catsH);
+    for (const s of STAGES) if (cats[s]) L.push("- " + t.stages[s] + " (" + WEIGHTS[s] + "%): " + cats[s].score + "/100 — " + justification(s));
+    L.push("", "## " + t.actionsH);
+    actions.forEach((a, i) => { const x = fd(a.code); L.push((i + 1) + ". [" + t.impact[a.severity] + "/" + t.effort[EFFORT[a.code] || "mid"] + "] " + x[0] + ": " + x[1]); });
+    L.push("", "## " + t.findingsH);
+    for (const f of findings) { const x = fd(f.code);
+      L.push("- [" + f.severity + "/" + f.confidence + "] " + x[0] + " — " + f.evidence + (f.severity !== "Pass" && x[1] !== "—" ? " | Fix: " + x[1] : "")); }
+    L.push("", "## " + t.unknownsTitle);
+    for (const u of unknowns) L.push("- " + t.unknowns[u]);
+    return L.join("\n");
+  }
+  async function copyReport(){ try { await navigator.clipboard.writeText(reportMd()); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch {} }
+
+  const findingCard = f => { const x = fd(f.code);
+    return html`<div class=${"finding " + f.severity}>
+      <div class="hd2"><span class=${"sev " + f.severity}>${t.sev[f.severity]}</span><b>${x[0]}</b><span class="conf">${t.confF[f.confidence]}</span></div>
+      <div class="ev"><b>${t.evidence}</b> <span dir="auto">${f.evidence}</span></div>
+      ${f.severity !== "Pass" && x[1] !== "—" ? html`<div class="fix"><b>${t.fix}</b> ${x[1]}</div>` : ""}
+    </div>`; };
+
+  return html`<div>
+    <nav><div class="wrap navin">
+      <span class="brand"><${Logo}/><span>${t.brand}<small>${t.brandSub}</small></span></span>
+      <span class="navlinks">
+        <a href="#tool">${t.nav.tool}</a><a href="#checks">${t.nav.checks}</a><a href="#method">${t.nav.method}</a><a href="#roadmap">${t.navRoad}</a><a href="#faq">${t.nav.faq}</a>
+      </span>
+      <span class="navbtns">
+        <button onClick=${() => setLang(lang === "fa" ? "en" : "fa")}>${lang === "fa" ? "English" : "فارسی"}</button>
+        <button onClick=${() => setTheme(theme === "dark" ? "light" : "dark")}>${theme === "dark" ? "☀️" : "🌙"}</button>
+      </span>
+    </div></nav>
+
+    <div class="hero" id="tool"><div class="wrap">
+      <h1 dangerouslySetInnerHTML=${{ __html: t.heroH }}></h1>
+      <p class="lead">${t.heroP}</p>
+      <div class="form">
+        <input value=${url} placeholder=${t.ph} onInput=${e => setUrl(e.target.value)} onKeyDown=${e => { if (e.key === "Enter") run(); }}/>
+        <button disabled=${running} onClick=${() => run()}>${running ? t.running : results ? t.again : t.run}</button>
+      </div>
+      <div class="trust">${t.trust.map(x => html`<span>✓ ${x}</span>`)}</div>
+      <p class="sample">${t.sample} <button onClick=${() => { setUrl("https://dalroot.github.io/antigravity-cleaner/"); run("https://dalroot.github.io/antigravity-cleaner/"); }}>dalroot.github.io/antigravity-cleaner</button></p>
+      ${recent.length ? html`<div class="recent"><span style="font-size:12px;color:var(--mut);align-self:center">${t.recent}</span>${recent.map(u => html`<button onClick=${() => { setUrl(u); run(u); }}>${u.replace("https://", "")}</button>`)}</div>` : ""}
+      ${error ? html`<div class="err">⚠️ ${error}</div>` : ""}
+      ${(running || results) ? html`<div class="card scan">
+        ${STAGES.map(s => { const st = stageState[s]; const sc = cats && cats[s] ? cats[s].score : null;
+          return html`<div class=${"stage" + (st === "run" ? " run" : st === "done" ? " done" : "")}>
+            <span class="dot">${st === "done" ? "✓" : ""}</span><b>${ICONS[s]} ${t.stages[s]} <span class="st">(${WEIGHTS[s]}%)</span></b>
+            ${st === "run" ? html`<span class="st">${t.scanning}</span>` : st === "done" ? html`<span class="sc">${sc ?? "—"}</span>` : html`<span class="st">${t.queued}</span>`}
+          </div>`; })}
+      </div>` : ""}
+    </div></div>
+
+    ${complete ? html`<section id="results"><div class="wrap">
+      <div class="resgrid">
+        <div class="card gauge">
+          <${Gauge} score=${overall}/>
+          <div style=${{ fontSize:"20px", fontWeight:900, color: scoreColor(overall) }}>${t.bands[band]}</div>
+          <p class="verdict">${t.verdict[band]}</p>
+          <span class="confchip">${t.confLabel} ${t.conf[confidence]}</span>
+          <p style="font-size:12px;color:var(--mut);margin-top:10px;word-break:break-all" dir="ltr">${url}</p>
+          <div class="unknowns"><b>${t.unknownsTitle}</b><br/>${unknowns.map(u => html`<span>· ${t.unknowns[u]}<br/></span>`)}</div>
+          <div style="display:flex;gap:8px;margin-top:14px">
+            <button class="chipbtn" style="flex:1" onClick=${copyReport}>${copied ? t.copied : t.copyReport}</button>
+            <button class="chipbtn" style="flex:1" onClick=${() => window.print()}>${t.printReport}</button>
+          </div>
+        </div>
+        <div>
+          <div class="metrics">
+            ${Object.keys(t.metrics).map(k => html`<div class="metric"><div class="v">${M[k] ?? "—"}</div><div class="l">${t.metrics[k]}</div></div>`)}
+          </div>
+          <div class="card" style="margin-top:16px">
+            <h2 class="sec" style="font-size:21px">${t.catsH}</h2>
+            ${STAGES.map(s => html`<div class="catrow">
+              <div class="hd" onClick=${() => setOpenCat(openCat === s ? null : s)}>
+                <span style="font-size:20px">${ICONS[s]}</span><b>${t.stages[s]} <span style="color:var(--mut);font-size:12px">(${WEIGHTS[s]}%)</span></b>
+                <span class="score" style=${{ color: scoreColor(cats[s].score) }}>${cats[s].score ?? "—"}</span>
+                <span style="color:var(--mut)">${openCat === s ? "▾" : "◂"}</span>
+              </div>
+              <div class="bar"><i style=${{ width: (cats[s].score || 0) + "%", background: scoreColor(cats[s].score) }}></i></div>
+              <div class="why">${t.why(cats[s].positives, cats[s].deficits, cats[s].penalty)} — ${justification(s)}</div>
+              ${openCat === s ? results[s].findings.slice().sort((a,b) => sevRank[a.severity] - sevRank[b.severity]).map(findingCard) : ""}
+            </div>`)}
+          </div>
+        </div>
+      </div>
+
+      ${actions.length ? html`<div class="card" style="margin-top:16px">
+        <h2 class="sec" style="font-size:21px">${t.actionsH}</h2><p class="secsub">${t.actionsSub}</p>
+        <div class="tablewrap"><table><thead><tr><th>${t.th.pri}</th><th>${t.th.act}</th><th>${t.th.cat}</th><th>${t.th.imp}</th><th>${t.th.eff}</th></tr></thead>
+        <tbody>${actions.map((a, i) => { const x = fd(a.code); return html`<tr>
+          <td><b>${i + 1}</b></td><td><b>${x[0]}</b><br/><span style="color:var(--mut);font-size:12.5px">${x[1]}</span></td>
+          <td>${t.stages[a.stage]}</td>
+          <td><span class=${"pill " + (a.severity === "Critical" ? "hi" : "mid")}>${t.impact[a.severity]}</span></td>
+          <td><span class=${"pill " + ((EFFORT[a.code] || "mid") === "low" ? "lo" : (EFFORT[a.code] || "mid") === "mid" ? "mid" : "hi")}>${t.effort[EFFORT[a.code] || "mid"]}</span></td>
+        </tr>`; })}</tbody></table></div>
+      </div>` : ""}
+
+      ${growth.length ? html`<div class="card" style="margin-top:16px">
+        <h2 class="sec" style="font-size:21px">${t.growthH}</h2><p class="secsub">${t.growthSub}</p>
+        <div class="cats7" style="margin-top:18px">${growth.map(g => html`<div class="catcard"><h3>${g[0]}</h3><p>${g[1]}</p></div>`)}</div>
+      </div>` : ""}
+
+      <div class="card" style="margin-top:16px">
+        <h2 class="sec" style="font-size:21px">${t.findingsH}</h2><p class="secsub">${t.findingsSub}</p>
+        <div class="tabs">
+          ${["All","Critical","Warning","Pass","Info"].map(f => html`<button class=${"tab" + (filter === f ? " sel" : "")} onClick=${() => setFilter(f)}>${f === "All" ? t.all : t.sev[f]} (${f === "All" ? findings.length : findings.filter(x => x.severity === f).length})</button>`)}
+        </div>
+        <input class="search" placeholder=${t.searchPh} value=${query} onInput=${e => setQuery(e.target.value)}/>
+        ${shown.map(findingCard)}
+      </div>
+    </div></section>` : ""}
+
+    <section><div class="wrap">
+      <h2 class="sec">${t.stepsH}</h2><p class="secsub">${t.stepsSub}</p>
+      <div class="steps">${t.steps.map((s, i) => html`<div class="step"><div class="n">${i + 1}</div><h3>${s[0]}</h3><p>${s[1]}</p></div>`)}</div>
+    </div></section>
+
+    <section id="checks"><div class="wrap">
+      <h2 class="sec">${t.checksH}</h2><p class="secsub">${t.checksSub}</p>
+      <div class="cats7">${STAGES.map(s => html`<div class="catcard">
+        <div class="ic">${ICONS[s]}</div><h3>${t.stages[s]}</h3><span class="w">${t.weight} ${WEIGHTS[s]}٪</span>
+        <p>${t.stageDesc[s]}</p><ul>${t.stageChecks[s].map(c => html`<li>${c}</li>`)}</ul>
+      </div>`)}</div>
+    </div></section>
+
+    <section><div class="wrap">
+      <h2 class="sec">${t.sampleH}</h2><p class="secsub">${t.sampleSub}</p>
+      <div class="card samplecard" style="margin-top:22px">
+        <span class="num">78</span>
+        <span><b>dalroot.github.io/antigravity-cleaner</b><br/><span style="color:var(--mut);font-size:13.5px">${t.sampleNote}</span></span>
+        <button class="chipbtn" style="margin-inline-start:auto" onClick=${() => { setUrl("https://dalroot.github.io/antigravity-cleaner/"); run("https://dalroot.github.io/antigravity-cleaner/"); window.scrollTo({ top:0, behavior:"smooth" }); }}>${t.run} ←</button>
+      </div>
+    </div></section>
+
+    <section id="method"><div class="wrap">
+      <h2 class="sec">${t.methodH}</h2><p class="secsub">${t.methodSub}</p>
+      <div class="method">${t.methodCards.map(c => html`<div class="card"><h3 style="font-size:16.5px;margin-bottom:8px">${c[0]}</h3><p style="color:var(--mut);font-size:14px">${c[1]}</p></div>`)}</div>
+    </div></section>
+
+    <section><div class="wrap">
+      <h2 class="sec">${t.learnH}</h2><p class="secsub">${t.learnSub}</p>
+      <div class="steps">${t.learn.map(c => html`<div class="step"><h3>${c[0]}</h3><p>${c[1]}</p></div>`)}</div>
+    </div></section>
+
+    <section id="roadmap"><div class="wrap">
+      <h2 class="sec">${t.roadH}</h2><p class="secsub">${t.roadSub}</p>
+      <div class="cats7">${t.road.map(c => html`<div class="catcard"><span class="pill mid">${t.soon}</span><h3>${c[0]}</h3><p>${c[1]}</p></div>`)}</div>
+    </div></section>
+
+    <section id="faq"><div class="wrap">
+      <h2 class="sec">${t.faqH}</h2>
+      <div class="faq">${t.faqs.map((q, i) => html`<div class="qa">
+        <b onClick=${() => setOpenFaq(openFaq === i ? -1 : i)}>${q[0]} <span style="color:var(--mut)">${openFaq === i ? "▾" : "◂"}</span></b>
+        ${openFaq === i ? html`<p>${q[1]}</p>` : ""}
+      </div>`)}</div>
+      <div class="cta"><h2>${t.ctaH}</h2><p>${t.ctaP}</p><button onClick=${() => window.scrollTo({ top:0, behavior:"smooth" })}>${t.ctaB}</button></div>
+    </div></section>
+
+    <footer><div class="wrap footgrid">
+      <span style="max-width:520px">${t.footAbout}</span>
+      <span>${t.footLinks}: <a href="https://github.com/dalroot/agentic-seo">GitHub — dalroot/agentic-seo</a> · <a href="#method">${t.nav.method}</a> · <a href="#faq">${t.nav.faq}</a></span>
+    </div></footer>
+  </div>`;
+}
+
+render(html`<${App}/>`, document.getElementById("app"));
+</script>
+</body>
+</html>

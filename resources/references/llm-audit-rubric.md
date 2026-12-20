@@ -136,6 +136,13 @@ Fix: <clear implementation step>
 
 Use this procedure for every scored category to minimize hallucination and improve reproducibility.
 
+> **Scoring scope note:** two scoring systems exist and must not be mixed.
+> The LLM-first audit scorecard (Technical 25 / Content 20 / On-Page 15 /
+> Schema 15 / Performance 10 / Images 10 / GEO 5) is the report score for
+> full audits. `resources/config/scoring.json` weights the scripted
+> category checks used by the CLI report generator. State which system a
+> score came from; never average the two.
+
 **Before assigning any numeric score, work through these steps explicitly:**
 
 ### Step 1 — List positive signals (max 5)

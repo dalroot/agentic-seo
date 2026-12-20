@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "_scope": "Scripted category weights for the CLI report generator only. The LLM-first audit scorecard (Technical 25 / Content 20 / On-Page 15 / Schema 15 / Performance 10 / Images 10 / GEO 5, see resources/references/llm-audit-rubric.md) is the report score for full audits. State which system a score came from; never average the two.",
   "overall": {
     "method": "weighted_average",
     "score_floor": 0,

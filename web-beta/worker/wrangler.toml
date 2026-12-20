@@ -1,0 +1,9 @@
+name = "agentic-seo-audit"
+main = "src/index.js"
+compatibility_date = "2024-09-01"
+workers_dev = true
+
+# Deploy (only with the owner's explicit approval):
+#   cd worker && npx wrangler deploy
+# The frontend (../web) can be served by Cloudflare Pages or GitHub Pages;
+# point API_BASE in web/index.html at the deployed Worker URL.
