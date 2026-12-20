@@ -290,16 +290,19 @@ function stageSchema(ctx) {
     "FAQPage present — FAQ rich results ended entirely on 7 May 2026 (restricted to gov/health since Aug 2023); markup is harmless but earns no display"));
   if (uniq.includes("HowTo")) findings.push(F("howtoDeprecated", "Warning", "Confirmed",
     "HowTo present — rich results deprecated Sep 2023; no display effect"));
-  const DEPRECATED = ["Course", "ClaimReview", "SpecialAnnouncement", "VehicleListing", "EstimatedSalary"];
+  const DEPRECATED = ["Course", "CourseInfo", "ClaimReview", "SpecialAnnouncement", "VehicleListing", "EstimatedSalary", "LearningVideo", "PracticeProblem", "Dataset"];
   const depFound = DEPRECATED.filter(x => uniq.includes(x));
   if (depFound.length) findings.push(F("deprecatedTypes", "Warning", "Confirmed",
-    "Deprecated rich-result types present (removed Sep 2025): " + depFound.join(", "), { types: depFound.join(", ") }));
+    "Retired rich-result types present (valid schema.org types, but no Google display): " + depFound.join(", "), { types: depFound.join(", ") }));
   const REQUIRED = { SoftwareApplication:["name"], Article:["headline","author","datePublished"], TechArticle:["headline","author","datePublished"],
     Product:["name"], Organization:["name","url"], WebSite:["name","url"], BreadcrumbList:["itemListElement"], Person:["name"] };
   const objs = [];
   const collect = o => { if (!o || typeof o !== "object") return; if (Array.isArray(o)) return o.forEach(collect);
     if (o["@type"]) objs.push(o); if (o["@graph"]) collect(o["@graph"]); Object.values(o).forEach(collect); };
   for (const b of blocks) { try { collect(JSON.parse(b)); } catch {} }
+  const hasSearchAction = objs.some(o => [].concat(o["@type"]).includes("WebSite") && JSON.stringify(o.potentialAction || "").includes("SearchAction"));
+  if (hasSearchAction) findings.push(F("searchActionRetired", "Info", "Confirmed",
+    "WebSite SearchAction present — sitelinks searchbox has had no Google display since Nov 2024; markup is harmless but earns no display"));
   const missingProps = [];
   for (const o of objs) for (const ty of [].concat(o["@type"])) if (REQUIRED[ty])
     for (const prop of REQUIRED[ty]) if (!(prop in o)) missingProps.push(ty + "." + prop);
@@ -475,5 +478,6 @@ export function finalize(results) {
   const unknowns = ["indexation", "traffic", "jsRendering"];
   if (!psiOk) unknowns.push("psiField");
   const confidence = psiOk ? "High" : "Medium";
-  return { overall, band, cats, findings: allFindings, actions, confidence, unknowns };
+  return { overall, band, cats, findings: allFindings, actions, confidence, unknowns,
+    scope: "Single-page Worker scan using the skill report-card weights (25/20/15/15/10/10/5). Not the full multi-page audit and not the scoring.json CLI weights — never average the two scopes." };
 }
