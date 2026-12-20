@@ -47,9 +47,9 @@ Google's documentation explicitly recommends JSON-LD over Microdata and RDFa.
 
 | Type | Restriction | Since |
 |------|------------|-------|
-| FAQPage | Government and healthcare authority sites ONLY | August 2023 |
+| FAQPage | FAQ rich results ended entirely — no Google display for any site | 7 May 2026 (restricted to government/health since Aug 2023) |
 
-> Google severely limited FAQ rich results. Only authoritative sources (government, health organizations) now receive FAQ rich results. Do NOT recommend FAQPage schema for commercial sites.
+> FAQ rich results ended entirely on 7 May 2026. FAQPage remains valid schema.org markup and harmless, but earns no Google display. Keep Q&A content for readers and AI extraction; do NOT recommend FAQPage for rich results.
 
 ---
 

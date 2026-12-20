@@ -99,7 +99,7 @@ Measured at the 75th percentile of real user data (field data).
 
 ### Deprecated/Restricted Types (as of Feb 2026)
 - **HowTo**: Rich results removed (September 2023)
-- **FAQ**: Restricted to government and healthcare authority sites (August 2023)
+- **FAQ**: FAQ rich results ended entirely on 7 May 2026 (restricted to government/health since Aug 2023); FAQPage is valid markup but earns no Google display
 - **SpecialAnnouncement**: Deprecated (July 31, 2025)
 - **CourseInfo, EstimatedSalary, LearningVideo**: Retired (June 2025)
 - **ClaimReview**: Retired (June 2025)

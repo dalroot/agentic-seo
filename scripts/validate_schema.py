@@ -79,21 +79,18 @@ def _validate_schema_object(obj: dict, block_num: int) -> List[str]:
     deprecated = {
         "HowTo": "deprecated September 2023",
         "SpecialAnnouncement": "deprecated July 31, 2025",
-        "CourseInfo": "retired June 2025",
-        "EstimatedSalary": "retired June 2025",
-        "LearningVideo": "retired June 2025",
-        "ClaimReview": "retired June 2025 — fact-check rich results discontinued",
-        "VehicleListing": "retired June 2025 — vehicle listing structured data discontinued",
+        "CourseInfo": "Course Info rich results ended 2025 (valid schema.org type, no Google display)",
+        "Course": "Course Info rich results ended 2025 (valid schema.org type, no Google display)",
+        "EstimatedSalary": "Estimated Salary rich results ended 2025 (valid schema.org type, no Google display)",
+        "LearningVideo": "Learning Video rich results ended 2025 (valid schema.org type, no Google display)",
+        "ClaimReview": "retired 2025 — fact-check rich results discontinued",
+        "VehicleListing": "retired 2025 — vehicle listing structured data discontinued",
         "PracticeProblem": "retired late 2025 — rich results discontinued",
         "Dataset": "retired late 2025 — rich results discontinued",
+        "FAQPage": "FAQ rich results ended entirely on 7 May 2026 (restricted to well-known government/health sites since Aug 2023); valid schema.org markup, no Google display — do not recommend FAQPage for rich results",
     }
     if schema_type in deprecated:
         errors.append(f"{prefix}: @type '{schema_type}' is {deprecated[schema_type]}")
-
-    # Check for restricted types used incorrectly
-    restricted = {"FAQPage": "restricted to government and healthcare sites only (Aug 2023)"}
-    if schema_type in restricted:
-        errors.append(f"{prefix}: @type '{schema_type}' is {restricted[schema_type]} — verify site qualifies")
 
     return errors
 

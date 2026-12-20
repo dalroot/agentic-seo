@@ -15,8 +15,7 @@
 - Google assesses at the **page level** and the **origin level**.
 - Core Web Vitals are a **tiebreaker** ranking signal — they matter most when content quality is similar between competitors.
 - **Thresholds unchanged since original definitions** — ignore claims of "tightened thresholds" from SEO blogs.
-- December 2025 core update appeared to weight **mobile CWV more heavily**.
-- As of October 2025: **57.1%** desktop sites and **49.7%** mobile sites pass all three CWV.
+- Pass-rate statistics and core-update weighting claims must cite CrUX (Chrome UX Report) with a date; do not state unsourced percentages or update effects.
 
 ## LCP Subparts (February 2025 CrUX Addition)
 

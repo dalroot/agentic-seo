@@ -24,20 +24,19 @@ except ImportError:
     from scripts.lib.safe_http import default_headers, safe_get
 
 
-# AI crawlers to check for explicit management
-AI_CRAWLERS = [
-    "GPTBot",
-    "ChatGPT-User",
-    "ClaudeBot",
-    "PerplexityBot",
-    "Google-Extended",
-    "Applebot-Extended",
-    "Bytespider",
-    "CCBot",
-    "anthropic-ai",
-    "FacebookBot",
-    "Amazonbot",
-]
+# AI crawlers to check for explicit management, grouped by purpose (Dec 2026).
+# Blocking a search crawler removes the site from AI answers (Warning);
+# blocking training or user-triggered fetch crawlers is an owner choice (Info).
+AI_TRAINING = ["GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended",
+               "CCBot", "Meta-ExternalAgent", "Amazonbot", "Bytespider",
+               "MistralAI-Training", "AI2Bot"]
+AI_SEARCH = ["OAI-SearchBot", "Claude-SearchBot", "PerplexityBot",
+             "Meta-WebIndexer", "Amzn-SearchBot", "DuckAssistBot", "MistralAI-Index"]
+AI_FETCH = ["ChatGPT-User", "Claude-User", "Perplexity-User", "Meta-ExternalFetcher"]
+
+CRAWLER_GROUPS = {"training": AI_TRAINING, "search": AI_SEARCH, "fetch": AI_FETCH}
+AI_CRAWLERS = AI_TRAINING + AI_SEARCH + AI_FETCH
+BLOCKED_SEVERITY = {"search": "warning", "training": "info", "fetch": "info"}
 
 # Standard crawlers for reference
 STANDARD_CRAWLERS = [

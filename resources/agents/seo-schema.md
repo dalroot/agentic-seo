@@ -40,7 +40,7 @@ When analyzing pages:
 
 | Type | Restriction |
 |------|------------|
-| `FAQPage` | Government and healthcare authority sites only (Aug 2023) |
+| `FAQPage` | FAQ rich results ended entirely 7 May 2026 — valid markup, no Google display; do not recommend for rich results |
 | `QAPage` | Sites with user-generated Q&A only |
 
 ### Always Prefer

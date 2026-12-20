@@ -337,7 +337,7 @@ Structure reports as:
 ## Critical Rules
 
 1. **INP not FID** — FID was removed September 9, 2024. The sole interactivity metric is INP (Interaction to Next Paint). Never reference FID.
-2. **FAQ schema is restricted** — FAQPage schema is limited to government and healthcare authority sites only (August 2023). Do NOT recommend for commercial sites.
+2. **FAQ rich results have ended** — FAQ rich results ended entirely on 7 May 2026 (restricted to well-known government/health sites since August 2023). FAQPage remains valid schema.org markup and harmless, but earns no Google display. Keep Q&A content for readers and AI extraction; do NOT recommend FAQPage for rich results.
 3. **HowTo schema is deprecated** — Rich results fully removed September 2023. Never recommend.
 4. **JSON-LD only** — Always use `<script type="application/ld+json">`. Never recommend Microdata or RDFa.
 5. **E-E-A-T everywhere** — As of December 2025, E-E-A-T applies to ALL competitive queries, not just YMYL.
