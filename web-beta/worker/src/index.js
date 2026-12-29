@@ -1,13 +1,16 @@
 // Cloudflare Worker entry — Agentic SEO audit API
 // Endpoints:
 //   GET /api/health
-//   GET /api/audit?url=...            full audit in one response
-//   GET /api/stage?url=...&stage=...  one stage (frontend drives staged progress)
-// Note: /api/stage reloads the page context per call (Workers are stateless);
-// the frontend runs stages sequentially so progress is real.
-import { loadPage, runStage, finalize, STAGES } from "./audit.js";
+//   GET /api/audit?url=...            full audit in one response (page read once)
+//   GET /api/stage?url=...&stage=...  one stage (kept for API compatibility)
+// The frontend uses /api/audit so a slow site is fetched a single time and
+// all seven stages run on that one read. Fetch failures return the exact
+// kind (timeout / network / http_status / not_html / empty), never a
+// generic "could not read" that blames the address.
+import { loadPage, runStage, finalize, classifyPageError, STAGES } from "./audit.js";
 import { HTML } from "./frontend.js";
 
+const VERSION = "2026-12-29-load-once";
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET,OPTIONS" };
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...CORS } });
 
@@ -26,27 +29,38 @@ export default {
     const u = new URL(request.url);
     if (request.method === "OPTIONS") return new Response(null, { headers: CORS });
     if (u.pathname === "/" || u.pathname === "/index.html") return new Response(HTML, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache, must-revalidate" } });
-    if (u.pathname === "/api/health") return json({ ok: true, service: "agentic-seo-audit", stages: STAGES });
+    if (u.pathname === "/api/health") return json({ ok: true, service: "agentic-seo-audit", version: VERSION, stages: STAGES });
 
     if (u.pathname === "/api/stage" || u.pathname === "/api/audit") {
       const target = validTarget(u.searchParams.get("url"));
-      if (!target) return json({ error: "invalid_url" }, 400);
+      if (!target) return json({ error: "invalid_url", kind: "invalid_url" }, 400);
       try {
-        const ctx = await loadPage(target);
-        if (!ctx.page.ok) return json({ error: "fetch_failed", detail: ctx.page.error || ("HTTP " + ctx.page.status) }, 502);
+        // A Worker cannot fetch its own workers.dev route (Cloudflare
+        // answers 404), so auditing our own homepage uses the embedded
+        // HTML — the exact bytes visitors receive.
+        const t = new URL(target);
+        const selfPage = t.origin === u.origin && (t.pathname === "/" || t.pathname === "/index.html")
+          ? { ok: true, status: 200, headers: { "content-type": "text/html; charset=utf-8" }, text: HTML, ms: 0, timeoutMs: 0, finalUrl: target }
+          : null;
+        const ctx = await loadPage(target, selfPage ? { page: selfPage } : {});
+        const pageError = classifyPageError(ctx.page);
+        if (pageError) return json({ error: "fetch_failed", ...pageError }, 502);
         if (u.pathname === "/api/stage") {
           const stage = u.searchParams.get("stage");
-          if (!STAGES.includes(stage)) return json({ error: "unknown_stage" }, 400);
+          if (!STAGES.includes(stage)) return json({ error: "unknown_stage", kind: "unknown_stage" }, 400);
           const r = await runStage(ctx, stage);
           return json({ url: ctx.url, finalUrl: ctx.page.finalUrl, ...r });
         }
+        // Stages run in order on the single read: several stages fetch
+        // side files from the target, and parallel stages would hammer
+        // a slow shop into dropping connections.
         const results = {};
         for (const s of STAGES) results[s] = await runStage(ctx, s);
         return json({ url: ctx.url, finalUrl: ctx.page.finalUrl, stages: results, summary: finalize(results) });
       } catch (e) {
-        return json({ error: "audit_failed", detail: String(e && e.message || e) }, 500);
+        return json({ error: "audit_failed", kind: "internal", detail: String(e && e.message || e) }, 500);
       }
     }
-    return json({ error: "not_found" }, 404);
+    return json({ error: "not_found", kind: "not_found" }, 404);
   },
 };
