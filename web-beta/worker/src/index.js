@@ -10,7 +10,13 @@
 import { loadPage, runStage, finalize, classifyPageError, STAGES } from "./audit.js";
 import { HTML } from "./frontend.js";
 
-const VERSION = "2026-12-29-load-once";
+const VERSION = "2026-12-29-report-links";
+const REPORT_TTL_SECONDS = 30 * 24 * 3600; // stored reports live 30 days
+const REPORT_ID_RE = /^[a-z0-9]{10}$/;
+function newReportId() {
+  const bytes = new Uint8Array(8); crypto.getRandomValues(bytes);
+  return [...bytes].map(b => b.toString(36).padStart(2, "0")).join("").slice(0, 10);
+}
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET,OPTIONS" };
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...CORS } });
 
@@ -25,11 +31,18 @@ function validTarget(raw) {
 }
 
 export default {
-  async fetch(request) {
+  async fetch(request, env) {
     const u = new URL(request.url);
     if (request.method === "OPTIONS") return new Response(null, { headers: CORS });
     if (u.pathname === "/" || u.pathname === "/index.html") return new Response(HTML, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache, must-revalidate" } });
-    if (u.pathname === "/api/health") return json({ ok: true, service: "agentic-seo-audit", version: VERSION, stages: STAGES });
+    if (u.pathname === "/api/health") return json({ ok: true, service: "agentic-seo-audit", version: VERSION, stages: STAGES, reportLinks: !!(env && env.REPORTS) });
+    if (u.pathname.startsWith("/api/report/")) {
+      const id = u.pathname.slice("/api/report/".length);
+      if (!REPORT_ID_RE.test(id) || !(env && env.REPORTS)) return json({ error: "report_not_found", kind: "report_not_found" }, 404);
+      const stored = await env.REPORTS.get(id);
+      if (!stored) return json({ error: "report_not_found", kind: "report_not_found" }, 404);
+      return new Response(stored, { headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...CORS } });
+    }
 
     if (u.pathname === "/api/stage" || u.pathname === "/api/audit") {
       const target = validTarget(u.searchParams.get("url"));
@@ -56,7 +69,19 @@ export default {
         // a slow shop into dropping connections.
         const results = {};
         for (const s of STAGES) results[s] = await runStage(ctx, s);
-        return json({ url: ctx.url, finalUrl: ctx.page.finalUrl, stages: results, summary: finalize(results) });
+        const report = { url: ctx.url, finalUrl: ctx.page.finalUrl, stages: results, summary: finalize(results) };
+        // Store a snapshot so the report can be shared as its own link
+        // (?report=<id>) and opens instantly with the exact same result.
+        // A storage failure never fails the audit itself.
+        if (env && env.REPORTS) {
+          try {
+            const id = newReportId();
+            const createdAt = new Date().toISOString();
+            await env.REPORTS.put(id, JSON.stringify({ id, createdAt, ...report }), { expirationTtl: REPORT_TTL_SECONDS });
+            report.reportId = id; report.createdAt = createdAt;
+          } catch {}
+        }
+        return json(report);
       } catch (e) {
         return json({ error: "audit_failed", kind: "internal", detail: String(e && e.message || e) }, 500);
       }

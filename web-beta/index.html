@@ -186,7 +186,7 @@ fa:{ dir:"rtl", brand:"Agentic SEO", brandSub:"بررسی سئو و GEO",
  findingsH:"همهٔ یافته‌ها", findingsSub:"هر یافته با شدت، اطمینان و شواهد قابل مشاهده. برای دیدن جزئیات هر دسته روی آن بزن.",
  sev:{ Critical:"بحرانی", Warning:"هشدار", Pass:"قبول", Info:"اطلاع" }, confF:{ Confirmed:"قطعی", Likely:"محتمل", Hypothesis:"فرضیه" },
  evidence:"شواهد:", fix:"اصلاح:", all:"همه", searchPh:"جست‌وجو در یافته‌ها…",
- copyReport:"کپی گزارش Markdown", copied:"کپی شد ✓", printReport:"چاپ / PDF",
+ copyReport:"کپی گزارش Markdown", copied:"کپی شد ✓", printReport:"چاپ / PDF", copyLink:"🔗 کپی لینک گزارش", linkCopied:"لینک کپی شد ✓", savedReport:d=>"گزارش ذخیره‌شده · "+d+" · این لینک ۳۰ روز معتبر است", errReportGone:"این گزارش پیدا نشد؛ شاید ۳۰ روزش تمام شده باشد. یک گزارش تازه بگیر.",
  methodH:"امتیازها چطور ساخته می‌شوند؟", methodSub:"شفاف و قابل بازتولید؛ همان روبریک اسکیل Agentic SEO که در گیت‌هاب عمومی است.",
  methodCards:[["فرمول هر دسته","امتیاز پایه = نقاط قوت ÷ (نقاط قوت + کاستی‌ها) × ۱۰۰. سپس جریمهٔ شدت کم می‌شود: هر یافتهٔ بحرانی ۱۵ و هر هشدار ۵، حداکثر ۵۰. امتیاز کلی میانگین وزنی هفت دسته است."],
  ["برچسب اطمینان","قطعی یعنی مستقیم از صفحه خوانده شده. محتمل یعنی نشانهٔ قوی هست ولی تأیید کامل ممکن نیست. فرضیه یعنی فقط یک سرنخ. هیچ یافته‌ای بدون شواهد امتیاز را تکان نمی‌دهد."],
@@ -269,7 +269,7 @@ en:{ dir:"ltr", brand:"Agentic SEO", brandSub:"SEO & GEO Audit",
  findingsH:"All findings", findingsSub:"Every finding with severity, confidence and observable evidence. Tap a category to expand it.",
  sev:{ Critical:"Critical", Warning:"Warning", Pass:"Pass", Info:"Info" }, confF:{ Confirmed:"Confirmed", Likely:"Likely", Hypothesis:"Hypothesis" },
  evidence:"Evidence:", fix:"Fix:", all:"All", searchPh:"Search findings…",
- copyReport:"Copy Markdown report", copied:"Copied ✓", printReport:"Print / PDF",
+ copyReport:"Copy Markdown report", copied:"Copied ✓", printReport:"Print / PDF", copyLink:"🔗 Copy report link", linkCopied:"Link copied ✓", savedReport:d=>"Saved report · "+d+" · this link stays valid for 30 days", errReportGone:"This report was not found; its 30 days may be over. Run a fresh audit.",
  methodH:"How are scores built?", methodSub:"Transparent and reproducible — the same rubric as the open-source Agentic SEO skill.",
  methodCards:[["Category formula","Base = strengths ÷ (strengths + deficits) × 100. Then severity penalties apply: Critical −15, Warning −5, capped at −50. The overall score is the weighted average of seven categories."],
  ["Confidence labels","Confirmed means read directly from the page. Likely means strong signals without full proof. Hypothesis means a clue only. No finding moves the score without evidence."],
@@ -506,11 +506,29 @@ function App(){
   const [openCat, setOpenCat] = useState(null);
   const [openFaq, setOpenFaq] = useState(0);
   const [copied, setCopied] = useState(false);
+  const [reportId, setReportId] = useState(null);
+  const [savedAt, setSavedAt] = useState(null);
+  const [linkCopied, setLinkCopied] = useState(false);
   const [recent, setRecent] = useState(() => { try { return JSON.parse(localStorage.getItem("aseo-recent") || "[]"); } catch { return []; } });
   const t = T[lang];
 
   useEffect(() => { document.documentElement.lang = lang; document.documentElement.dir = t.dir; localStorage.setItem("aseo-lang", lang); }, [lang]);
   useEffect(() => { document.documentElement.dataset.theme = theme; localStorage.setItem("aseo-theme", theme); }, [theme]);
+  useEffect(() => { (async () => {
+    const q = new URLSearchParams(location.search);
+    const rid = q.get("report"), qurl = q.get("url");
+    if (rid) {
+      try {
+        const r = await fetch(API_BASE + "/api/report/" + encodeURIComponent(rid));
+        const j = r.ok ? await r.json().catch(() => null) : null;
+        if (j && j.stages) { setUrl(j.url || ""); setResults(j.stages); setReportId(rid); setSavedAt(j.createdAt || null);
+          setStageState(Object.fromEntries(STAGES.map(s => [s, "done"])));
+          setTimeout(() => document.getElementById("results")?.scrollIntoView({ behavior:"smooth" }), 300); return; }
+      } catch {}
+      setError(T[lang].errReportGone); return;
+    }
+    if (qurl) { setUrl(qurl); run(qurl); }
+  })(); }, []);
 
   function errorText(j){
     if (!j) return t.errService;
@@ -527,7 +545,7 @@ function App(){
 
   async function run(target){
     const u = (target || url).trim(); if (!u) return;
-    setRunning(true); setResults(null); setError(""); setOpenCat(null);
+    setRunning(true); setResults(null); setError(""); setOpenCat(null); setReportId(null); setSavedAt(null);
     setStageState(Object.fromEntries(STAGES.map(s => [s, "run"])));
     try {
       // One call: the page is read once and all seven stages run on it,
@@ -539,6 +557,8 @@ function App(){
       } catch (e) { setError(t.errService); setStageState({}); setRunning(false); return; }
       if (!r.ok || !j || !j.stages) { setError(errorText(j)); setStageState({}); setRunning(false); return; }
       setResults(j.stages);
+      if (j.reportId) { setReportId(j.reportId); setSavedAt(j.createdAt || null);
+        history.replaceState(null, "", location.pathname + "?report=" + j.reportId); }
       setStageState(Object.fromEntries(STAGES.map(s => [s, "done"])));
       const rec = [u, ...recent.filter(x => x !== u)].slice(0, 5);
       setRecent(rec); localStorage.setItem("aseo-recent", JSON.stringify(rec));
@@ -600,6 +620,9 @@ function App(){
     for (const u of unknowns) L.push("- " + t.unknowns[u]);
     return L.join("\n");
   }
+  async function copyLink(){ if (!reportId) return;
+    try { await navigator.clipboard.writeText(location.origin + location.pathname + "?report=" + reportId);
+      setLinkCopied(true); setTimeout(() => setLinkCopied(false), 2000); } catch {} }
   async function copyReport(){ try { await navigator.clipboard.writeText(reportMd()); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch {} }
 
   const findingCard = f => { const x = fd(f.code);
@@ -650,6 +673,8 @@ function App(){
           <span class="confchip">${t.confLabel} ${t.conf[confidence]}</span>
           <p style="font-size:12px;color:var(--mut);margin-top:10px;word-break:break-all" dir="ltr">${url}</p>
           <div class="unknowns"><b>${t.unknownsTitle}</b><br/>${unknowns.map(u => html`<span>· ${t.unknowns[u]}<br/></span>`)}</div>
+          ${reportId ? html`<button class="chipbtn" style="width:100%;margin-top:14px" onClick=${copyLink}>${linkCopied ? t.linkCopied : t.copyLink}</button>
+          ${savedAt ? html`<p style="font-size:11.5px;color:var(--mut);margin-top:8px">${t.savedReport(new Date(savedAt).toLocaleString(lang === "fa" ? "fa-IR" : "en-GB"))}</p>` : ""}` : ""}
           <div style="display:flex;gap:8px;margin-top:14px">
             <button class="chipbtn" style="flex:1" onClick=${copyReport}>${copied ? t.copied : t.copyReport}</button>
             <button class="chipbtn" style="flex:1" onClick=${() => window.print()}>${t.printReport}</button>

@@ -7,3 +7,7 @@ workers_dev = true
 #   cd worker && npx wrangler deploy
 # The frontend (../web) can be served by Cloudflare Pages or GitHub Pages;
 # point API_BASE in web/index.html at the deployed Worker URL.
+
+[[kv_namespaces]]
+binding = "REPORTS"
+id = "04938e8597c241bbbe5fa295a53ddce8"
