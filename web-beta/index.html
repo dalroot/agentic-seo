@@ -141,7 +141,10 @@ import { h, render } from "https://esm.sh/preact@10.24.3";
 import { useState, useEffect } from "https://esm.sh/preact@10.24.3/hooks";
 import htm from "https://esm.sh/htm@3.1.1";
 const html = htm.bind(h);
-const API_BASE = "https://agentic-seo-audit.apominer.workers.dev";
+// Same origin: the Worker serves this page and the API together.
+// (The old hard-coded apominer.workers.dev API host is dead and made
+// every audit fail with a generic "site could not be read".)
+const API_BASE = "";
 const STAGES = ["technical","content","onpage","schema","performance","images","geo"];
 const WEIGHTS = { technical:25, content:20, onpage:15, schema:15, performance:10, images:10, geo:5 };
 const ICONS = { technical:"🛠️", content:"✍️", onpage:"🏷️", schema:"🧩", performance:"⚡", images:"🖼️", geo:"🤖" };
@@ -151,7 +154,7 @@ const T = {
 fa:{ dir:"rtl", brand:"Agentic SEO", brandSub:"بررسی سئو و GEO",
  nav:{ tool:"ابزار بررسی", checks:"چه چیزهایی بررسی می‌شود", method:"روش امتیازدهی", faq:"پرسش‌های متداول" },
  heroH:'سایتت برای <span class="b">گوگل</span> و <span class="t">هوش مصنوعی</span> چقدر آماده است؟',
- heroP:"آدرس سایت را وارد کن تا در چند ثانیه یک کارنامهٔ کامل بگیری: امتیاز سلامت، یافته‌های مستند به ترتیب اولویت و برنامهٔ اقدام مشخص. هر عدد دلیلش را کنارش دارد؛ هیچ امتیازی حدسی نیست.",
+ heroP:"آدرس سایت را وارد کن تا با یک اسکن زنده یک کارنامهٔ کامل بگیری: امتیاز سلامت، یافته‌های مستند به ترتیب اولویت و برنامهٔ اقدام مشخص. هر عدد دلیلش را کنارش دارد؛ هیچ امتیازی حدسی نیست.",
  ph:"https://example.com", run:"بررسی کن", running:"در حال بررسی…", again:"بررسی دوباره",
  trust:["رایگان","بدون ثبت‌نام","۵۰+ بررسی واقعی","گزارش با شواهد"],
  sample:"نمونهٔ واقعی:", recent:"بررسی‌های اخیر تو:",
@@ -219,13 +222,22 @@ fa:{ dir:"rtl", brand:"Agentic SEO", brandSub:"بررسی سئو و GEO",
  ["📄 گزارش PDF و مقایسه با رقبا","خروجی رسمی برای مشتری و مقایسهٔ امتیاز با سایت‌های رقیب."],
  ["⏰ مانیتورینگ دوره‌ای و هشدار","اسکن خودکار هفتگی و هشدار هنگام افت امتیاز یا خطای تازه."]],
  navRoad:"نقشهٔ راه",
- ctaH:"سایتت را همین حالا بررسی کن", ctaP:"کمتر از یک دقیقه طول می‌کشد و اولین قدم‌های بهبودت را مشخص می‌کند.", ctaB:"شروع بررسی",
+ ctaH:"سایتت را همین حالا بررسی کن", ctaP:"معمولاً کمتر از یک دقیقه طول می‌کشد و اولین قدم‌های بهبودت را مشخص می‌کند.", ctaB:"شروع بررسی",
  footAbout:"Agentic SEO یک اسکیل متن‌باز برای بررسی سئو و GEO است؛ این ابزار نسخهٔ وب همان اسکیل است.",
- footLinks:"پیوندها", errFetch:"سایت خوانده نشد. آدرس را بررسی کن و دوباره تلاش کن." },
+ footLinks:"پیوندها", errFetch:"سایت خوانده نشد. آدرس را بررسی کن و دوباره تلاش کن.",
+ errInvalid:"آدرس درست نیست؛ یک آدرس کامل وارد کن، مثل example.com",
+ errTimeout:s=>"سایت در "+s+" ثانیه جواب نداد؛ خیلی کند است یا از بیرون در دسترس نیست. کمی بعد دوباره تلاش کن.",
+ errBlocked:"سایت دسترسی ربات بررسی را بست (خطای ۴۰۳)؛ صفحه برای بازدیدکننده باز می‌شود ولی اسکن خودکار را راه نمی‌دهد.",
+ errNotFound:"این صفحه پیدا نشد (خطای ۴۰۴)؛ آدرس صفحه را بررسی کن.",
+ errHttp:st=>"سایت با خطای "+st+" جواب داد و صفحه‌ای برای بررسی برنگرداند.",
+ errNetwork:"به سایت وصل نشدیم؛ دامنه یا سرورش از بیرون پاسخ نمی‌دهد.",
+ errNotHtml:"این آدرس صفحهٔ وب نیست و چیزی برای بررسی سئو ندارد.",
+ errEmpty:"سایت پاسخ خالی برگرداند؛ چیزی برای بررسی نبود.",
+ errService:"سرویس بررسی ما جواب نداد؛ مشکل از سمت ماست، کمی بعد دوباره تلاش کن." },
 en:{ dir:"ltr", brand:"Agentic SEO", brandSub:"SEO & GEO Audit",
  nav:{ tool:"Audit tool", checks:"What we check", method:"Scoring method", faq:"FAQ" },
  heroH:'How ready is your site for <span class="b">Google</span> and <span class="t">AI answers</span>?',
- heroP:"Enter your URL and get a full report card in seconds: a health score, evidence-backed findings ranked by priority, and a concrete action plan. Every number shows its derivation — nothing is guessed.",
+ heroP:"Enter your URL and get a full report card from one live scan: a health score, evidence-backed findings ranked by priority, and a concrete action plan. Every number shows its derivation — nothing is guessed.",
  ph:"https://example.com", run:"Audit", running:"Auditing…", again:"Audit again",
  trust:["Free","No signup","50+ real checks","Evidence-backed report"],
  sample:"Real sample:", recent:"Your recent audits:",
@@ -293,9 +305,18 @@ en:{ dir:"ltr", brand:"Agentic SEO", brandSub:"SEO & GEO Audit",
  ["📄 PDF reports & competitor comparison","Client-ready exports and score comparison against rival sites."],
  ["⏰ Periodic monitoring & alerts","Automatic weekly scans with alerts on score drops or new errors."]],
  navRoad:"Roadmap",
- ctaH:"Audit your site right now", ctaP:"It takes under a minute and shows your first improvement steps.", ctaB:"Start audit",
+ ctaH:"Audit your site right now", ctaP:"It usually takes under a minute and shows your first improvement steps.", ctaB:"Start audit",
  footAbout:"Agentic SEO is an open-source skill for SEO and GEO audits; this tool is its web edition.",
- footLinks:"Links", errFetch:"The site could not be read. Check the URL and try again." }
+ footLinks:"Links", errFetch:"The site could not be read. Check the URL and try again.",
+ errInvalid:"That address is not valid; enter a full address like example.com",
+ errTimeout:s=>"The site did not answer within "+s+" seconds; it is very slow or unreachable from outside. Try again in a bit.",
+ errBlocked:"The site blocked our audit robot (HTTP 403); the page may open for visitors but refuses automated scans.",
+ errNotFound:"This page was not found (HTTP 404); check the page address.",
+ errHttp:st=>"The site answered with HTTP "+st+" and returned no page to audit.",
+ errNetwork:"We could not connect to the site; its domain or server does not answer from outside.",
+ errNotHtml:"This address is not a web page, so there is nothing to audit.",
+ errEmpty:"The site returned an empty response; there was nothing to audit.",
+ errService:"Our audit service did not answer; the problem is on our side, try again in a bit." }
 };
 
 const FD = {
@@ -491,24 +512,38 @@ function App(){
   useEffect(() => { document.documentElement.lang = lang; document.documentElement.dir = t.dir; localStorage.setItem("aseo-lang", lang); }, [lang]);
   useEffect(() => { document.documentElement.dataset.theme = theme; localStorage.setItem("aseo-theme", theme); }, [theme]);
 
+  function errorText(j){
+    if (!j) return t.errService;
+    if (j.kind === "invalid_url") return t.errInvalid;
+    if (j.kind === "timeout") return t.errTimeout(Math.round((j.timeoutMs || 25000) / 1000));
+    if (j.kind === "network") return t.errNetwork;
+    if (j.kind === "not_html") return t.errNotHtml;
+    if (j.kind === "empty") return t.errEmpty;
+    if (j.kind === "http_status" && j.status === 403) return t.errBlocked;
+    if (j.kind === "http_status" && j.status === 404) return t.errNotFound;
+    if (j.kind === "http_status") return t.errHttp(j.status);
+    return t.errService;
+  }
+
   async function run(target){
     const u = (target || url).trim(); if (!u) return;
-    setRunning(true); setResults(null); setError(""); setStageState({}); setOpenCat(null);
-    const out = {};
+    setRunning(true); setResults(null); setError(""); setOpenCat(null);
+    setStageState(Object.fromEntries(STAGES.map(s => [s, "run"])));
     try {
-      for (const s of STAGES) {
-        setStageState(st => ({ ...st, [s]: "run" }));
-        const r = await fetch(API_BASE + "/api/stage?url=" + encodeURIComponent(u) + "&stage=" + s);
-        const j = await r.json();
-        if (!r.ok) throw new Error(j.error || "failed");
-        out[s] = j;
-        setStageState(st => ({ ...st, [s]: "done" }));
-        setResults({ ...out });
-      }
+      // One call: the page is read once and all seven stages run on it,
+      // so slow sites are not refetched seven times.
+      let r, j;
+      try {
+        r = await fetch(API_BASE + "/api/audit?url=" + encodeURIComponent(u));
+        j = await r.json().catch(() => null);
+      } catch (e) { setError(t.errService); setStageState({}); setRunning(false); return; }
+      if (!r.ok || !j || !j.stages) { setError(errorText(j)); setStageState({}); setRunning(false); return; }
+      setResults(j.stages);
+      setStageState(Object.fromEntries(STAGES.map(s => [s, "done"])));
       const rec = [u, ...recent.filter(x => x !== u)].slice(0, 5);
       setRecent(rec); localStorage.setItem("aseo-recent", JSON.stringify(rec));
       document.getElementById("results")?.scrollIntoView({ behavior:"smooth" });
-    } catch (e) { setError(t.errFetch); }
+    } catch (e) { setError(t.errService); setStageState({}); }
     setRunning(false);
   }
 

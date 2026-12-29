@@ -13,17 +13,47 @@ const AI_TRAINING = ["GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extende
 const AI_SEARCH = ["OAI-SearchBot", "Claude-SearchBot", "PerplexityBot", "Meta-WebIndexer", "Amzn-SearchBot", "DuckAssistBot", "MistralAI-Index"];
 const AI_FETCH = ["ChatGPT-User", "Claude-User", "Perplexity-User", "Meta-ExternalFetcher"];
 
-async function fetchT(url, { timeout = 12000, redirect = "follow" } = {}) {
+async function fetchT(url, { timeout = 12000, redirect = "follow", method = "GET", maxBytes = 2000000 } = {}) {
   const t0 = Date.now();
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), timeout);
   try {
-    const res = await fetch(url, { headers: { "User-Agent": UA, Accept: "text/html,application/xhtml+xml,*/*" }, redirect, signal: ctl.signal });
-    const text = await res.text().catch(() => "");
-    return { ok: true, status: res.status, headers: Object.fromEntries(res.headers.entries()), text, ms: Date.now() - t0, finalUrl: res.url || url };
+    const res = await fetch(url, { method, headers: { "User-Agent": UA, Accept: "text/html,application/xhtml+xml,*/*" }, redirect, signal: ctl.signal });
+    let text = "", truncated = false;
+    if (method !== "HEAD" && res.body) {
+      const reader = res.body.getReader();
+      const chunks = []; let size = 0;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        size += value.byteLength;
+        if (size > maxBytes) { truncated = true; chunks.push(value.slice(0, value.byteLength - (size - maxBytes))); await reader.cancel().catch(() => {}); break; }
+        chunks.push(value);
+      }
+      const buf = new Uint8Array(chunks.reduce((n, c) => n + c.byteLength, 0));
+      let off = 0; for (const c of chunks) { buf.set(c, off); off += c.byteLength; }
+      text = new TextDecoder().decode(buf);
+    }
+    return { ok: true, status: res.status, headers: Object.fromEntries(res.headers.entries()), text, truncated, ms: Date.now() - t0, timeoutMs: timeout, finalUrl: res.url || url };
   } catch (e) {
-    return { ok: false, status: 0, headers: {}, text: "", ms: Date.now() - t0, error: String(e && e.message || e), finalUrl: url };
+    const timedOut = ctl.signal.aborted;
+    return { ok: false, status: 0, headers: {}, text: "", ms: Date.now() - t0, timeoutMs: timeout,
+      errorKind: timedOut ? "timeout" : "network", error: String(e && e.message || e), finalUrl: url };
   } finally { clearTimeout(timer); }
+}
+
+// Null when the page is auditable; otherwise the exact reason it is not,
+// so callers never collapse a slow/blocked/missing page into a generic error.
+export function classifyPageError(page) {
+  if (!page.ok) return { kind: page.errorKind || "network", status: 0, detail: page.error || "fetch failed", timeoutMs: page.timeoutMs, ms: page.ms, finalUrl: page.finalUrl };
+  if (page.status < 200 || page.status >= 300)
+    return { kind: "http_status", status: page.status, detail: "HTTP " + page.status, timeoutMs: page.timeoutMs, ms: page.ms, finalUrl: page.finalUrl };
+  const ctype = (page.headers["content-type"] || "").toLowerCase();
+  if (ctype && !/text\/html|application\/xhtml|text\/plain/.test(ctype) && !/^\s*</.test(page.text))
+    return { kind: "not_html", status: page.status, detail: ctype, timeoutMs: page.timeoutMs, ms: page.ms, finalUrl: page.finalUrl };
+  if (!page.text || page.text.trim().length < 20)
+    return { kind: "empty", status: page.status, detail: "empty response body", timeoutMs: page.timeoutMs, ms: page.ms, finalUrl: page.finalUrl };
+  return null;
 }
 
 const rx = (re, s) => { const m = s.match(re); return m ? m[1].trim() : null; };
@@ -59,25 +89,40 @@ function parseRobots(txt) {
   return { blocked, sitemaps: groups.filter(g => g.sitemap).map(g => g.sitemap) };
 }
 
-export async function loadPage(target) {
+export async function loadPage(target, opts = {}) {
   const url = target.startsWith("http") ? target : "https://" + target;
   const u = new URL(url);
-  const page = await fetchT(u.href);
   const origin = u.origin;
   // Project sites (e.g. GitHub Pages /repo/) keep sitemap & llms.txt under the path prefix.
   const seg = u.pathname.split("/").filter(Boolean)[0];
   const bases = seg ? [origin + "/" + seg, origin] : [origin];
-  const robots = await fetchT(origin + "/robots.txt");
-  const robotsInfo = robots.ok && robots.status === 200 ? parseRobots(robots.text) : null;
-  const pick = async name => {
-    for (const b of bases) { const r = await fetchT(b + "/" + name); if (r.ok && r.status === 200 && r.text.length > 20) return { ...r, usedUrl: b + "/" + name }; }
-    const r = await fetchT(bases[0] + "/" + name); return { ...r, usedUrl: bases[0] + "/" + name };
+  // Candidate paths are fetched once, in parallel; the first base that
+  // answers wins, and a miss is never refetched.
+  const pick = async (name, maxBytes) => {
+    const rs = await Promise.all(bases.map(async b => ({ ...(await fetchT(b + "/" + name, { timeout: 10000, maxBytes })), usedUrl: b + "/" + name })));
+    return rs.find(r => r.ok && r.status === 200 && r.text.length > 20) || rs[0];
   };
-  const llms = await pick("llms.txt");
+  // The page is read once, on its own first: slow shops (LiteSpeed/
+  // WooCommerce) drop connections under parallel load, so hammering
+  // them breaks the very read we need. Slow pages get 25s before a
+  // timeout is reported. Small side files then load together, capped
+  // so a huge themed 404 page is never downloaded in full.
+  const page = opts.page || await fetchT(u.href, { timeout: 25000, maxBytes: 2000000 });
+  if (classifyPageError(page)) {
+    const miss = { ok: false, status: 0, headers: {}, text: "", ms: 0, finalUrl: origin };
+    return { url: u.href, origin, page, robots: miss, robotsInfo: null,
+      llms: { ...miss, usedUrl: origin + "/llms.txt" }, llmsUrl: origin + "/llms.txt",
+      sitemap: miss, sitemapUrl: origin + "/sitemap.xml" };
+  }
+  const [robots, llms] = await Promise.all([
+    fetchT(origin + "/robots.txt", { timeout: 10000, maxBytes: 32768 }),
+    pick("llms.txt", 32768),
+  ]);
+  const robotsInfo = robots.ok && robots.status === 200 ? parseRobots(robots.text) : null;
   const sitemapUrls = robotsInfo && robotsInfo.sitemaps.length ? robotsInfo.sitemaps : null;
   let sitemap, sitemapUrl;
-  if (sitemapUrls) { sitemap = await fetchT(sitemapUrls[0]); sitemapUrl = sitemapUrls[0]; }
-  else { sitemap = await pick("sitemap.xml"); sitemapUrl = sitemap.usedUrl; }
+  if (sitemapUrls) { sitemap = await fetchT(sitemapUrls[0], { timeout: 10000, maxBytes: 1000000 }); sitemapUrl = sitemapUrls[0]; }
+  else { sitemap = await pick("sitemap.xml", 1000000); sitemapUrl = sitemap.usedUrl; }
   return { url: u.href, origin, page, robots, robotsInfo, llms, llmsUrl: llms.usedUrl, sitemap, sitemapUrl };
 }
 
@@ -168,7 +213,8 @@ async function stageTechnicalExtra(ctx, base) {
   for (let i = 0; i < 6; i++) {
     if (seen.has(cur)) { loop = true; break; }
     seen.add(cur);
-    const r = await fetchT(cur, { redirect: "manual", timeout: 8000 });
+    let r = await fetchT(cur, { redirect: "manual", timeout: 6000, method: "HEAD" });
+    if (r.status === 405 || r.status === 501) r = await fetchT(cur, { redirect: "manual", timeout: 6000, maxBytes: 65536 });
     if (r.status >= 300 && r.status < 400 && r.headers.location) { hops++; cur = new URL(r.headers.location, cur).href; }
     else break;
   }
@@ -188,7 +234,7 @@ async function stageTechnicalExtra(ctx, base) {
   const internal = [...new Set(links.filter(h => !/^mailto:|^tel:|^javascript:/i.test(h)).map(h => { try { return new URL(h, ctx.url).href; } catch { return null; } }).filter(h => h && h.startsWith(ctx.origin)))].slice(0, 8);
   const broken = [];
   await Promise.all(internal.map(async u => {
-    const r = await fetchT(u, { timeout: 8000 });
+    const r = await fetchT(u, { timeout: 6000, maxBytes: 65536 });
     if (!r.ok || r.status >= 400) broken.push(u + " → " + (r.status || "error"));
   }));
   if (internal.length) add(broken.length === 0, "brokenLinks", "Warning", "Confirmed",
@@ -333,7 +379,7 @@ async function stagePerformance(ctx) {
   let psi = null;
   try {
     const api = "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=" + encodeURIComponent(ctx.url) + "&strategy=mobile&category=performance";
-    const r = await fetchT(api, { timeout: 45000 });
+    const r = await fetchT(api, { timeout: 20000, maxBytes: 1000000 });
     if (r.ok && r.status === 200) psi = JSON.parse(r.text);
   } catch {}
   if (psi && psi.lighthouseResult) {
@@ -379,8 +425,8 @@ async function stageImages(ctx) {
   const heavy = [];
   await Promise.all(srcs.map(async s => {
     try { const u = new URL(s, ctx.url).href;
-      const r = await fetch(u, { method: "HEAD", headers: { "User-Agent": UA } });
-      const len = +(r.headers.get("content-length") || 0);
+      const r = await fetchT(u, { method: "HEAD", timeout: 6000 });
+      const len = +(r.headers["content-length"] || 0);
       if (len > 500 * 1024) heavy.push(s.split("/").pop() + " " + Math.round(len / 1024) + "KB");
     } catch {}
   }));
@@ -419,7 +465,7 @@ async function stageGeo(ctx) {
   const agentPaths = ["/agent.md", "/agents.md", "/skill.md", "/SKILL.md", "/ai.txt"];
   const foundAgent = [];
   await Promise.all(agentPaths.map(async ap => {
-    const r = await fetchT(ctx.origin + ap, { timeout: 6000 });
+    const r = await fetchT(ctx.origin + ap, { timeout: 6000, maxBytes: 16384 });
     if (r.ok && r.status === 200 && r.text.length > 40 && !/<html/i.test(r.text.slice(0, 200))) foundAgent.push(ap);
   }));
   add(foundAgent.length > 0, "agentFiles", "Info", "Confirmed",
@@ -428,7 +474,7 @@ async function stageGeo(ctx) {
   try {
     const host = new URL(ctx.url).hostname;
     const q = encodeURIComponent("site:" + host + new URL(ctx.url).pathname.replace(/\/$/, ""));
-    const br = await fetchT("https://www.bing.com/search?q=" + q + "&count=10", { timeout: 10000 });
+    const br = await fetchT("https://www.bing.com/search?q=" + q + "&count=10", { timeout: 8000, maxBytes: 524288 });
     if (br.ok && br.text.includes("b_algo")) {
       const cites = all(/<cite[^>]*>([^<]+)<\/cite>/gi, br.text).map(m => m[1].toLowerCase());
       const matched = cites.filter(c => c.includes(host));
